@@ -1,0 +1,240 @@
+---
+// src/feature/removebg/RemovebgPage.astro
+import './removebg.css';
+import { getFeatureLang, langPrincipal, type Idioma } from '@idioma';
+
+interface Props {
+  idioma?: Idioma;
+}
+
+const { idioma = langPrincipal } = Astro.props;
+const locales = import.meta.glob<Record<string, any>>('./idioma/*.json', {
+  eager: true,
+  import: 'default'
+});
+const t = getFeatureLang(locales, idioma);
+
+const bgModes = ['transparent', 'white', 'solid', 'gradient'] as const;
+const aspects = ['original', '1:1', '4:5', '16:9'] as const;
+const gradDots = [
+  { id: 'emerald', style: 'linear-gradient(135deg,#059669,#064e3b)' },
+  { id: 'ocean', style: 'linear-gradient(135deg,#0284c7,#1e3a8a)' },
+  { id: 'sunset', style: 'linear-gradient(135deg,#f97316,#db2777)' },
+  { id: 'royal', style: 'linear-gradient(135deg,#7c3aed,#312e81)' },
+  { id: 'slate', style: 'linear-gradient(135deg,#334155,#0f172a)' },
+  { id: 'gold', style: 'linear-gradient(135deg,#f59e0b,#b45309)' }
+];
+
+const i18nPayload = JSON.stringify({
+  aiLoading: t.aiLoading,
+  aiReady: t.aiReady,
+  aiError: t.aiError,
+  copiedMsg: t.copiedMsg
+});
+---
+
+<section class="ng-rb-wrap" id="dvRemovebgView" data-i18n-rb={i18nPayload}>
+  <article class="dv-card">
+    <header class="dv-card-head">
+      <div class="dv-card-title">
+        <span class="dv-card-ico"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+        <div>
+          <h1 class="ng-rb-title">
+            {t.titleStart} <span class="ng-rb-grad">{t.titleAccent}</span>
+          </h1>
+          <p class="ng-rb-sub">{t.sub}</p>
+        </div>
+      </div>
+      <span class="ng-rb-badge">{t.badge}</span>
+    </header>
+  </article>
+
+  <div class="ng-rb-grid">
+    {/* Columna Izquierda: Carga + Motor + Estudio */}
+    <article class="dv-card ng-rb-card">
+      <h2 class="ng-rb-h2">{t.srcTitle}</h2>
+      <div class="ng-rb-drop" id="rbDropZone">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+        <strong>{t.dropTitle}</strong>
+        <span>{t.dropSub}</span>
+        <input type="file" id="rbFileInput" accept="image/*" hidden />
+        <div class="ng-rb-drop-actions">
+          <button type="button" class="dv-btn dv-btn-sm" id="rbPickBtn">
+            <i class="fa-solid fa-folder-open"></i>
+            <span>{t.pickBtn}</span>
+          </button>
+          <button type="button" class="dv-btn dv-btn-sm" id="rbClearBtn">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>{t.clearBtn}</span>
+          </button>
+        </div>
+      </div>
+
+      <hr class="ng-rb-sep" />
+
+      <h2 class="ng-rb-h2">{t.engineTitle}</h2>
+      <div class="ng-rb-tabs">
+        <button type="button" class="dv-btn dv-btn-sm ng-rb-tab is-active" data-rb-engine="ai">
+          <i class="fa-solid fa-brain"></i>
+          <span>{t.modeAi}</span>
+        </button>
+        <button type="button" class="dv-btn dv-btn-sm ng-rb-tab" data-rb-engine="color">
+          <i class="fa-solid fa-eye-dropper"></i>
+          <span>{t.modeColor}</span>
+        </button>
+      </div>
+
+      <div class="ng-rb-ai-box" id="rbAiPane">
+        <button type="button" class="dv-btn ng-rb-btn-pri" id="rbRunAiBtn">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>{t.runAiBtn}</span>
+        </button>
+        <p class="ng-rb-status" id="rbStatusMsg" hidden></p>
+      </div>
+
+      <div class="ng-rb-ai-box" id="rbColorPane" hidden>
+        <div class="ng-rb-colors">
+          <label class="ng-rb-color-pick">
+            <input type="color" id="rbTargetColor" value="#ffffff" />
+            <span>{t.colorPickLbl}</span>
+          </label>
+          <button type="button" class="dv-btn dv-btn-sm" id="rbAutoCornerBtn">
+            <i class="fa-solid fa-expand"></i>
+            <span>{t.autoCornerBtn}</span>
+          </button>
+        </div>
+        <div class="ng-rb-row-2">
+          <div class="ng-rb-field">
+            <span>{t.tolLbl}: <strong id="rbTolVal">35</strong></span>
+            <input type="range" id="rbTolerance" class="ng-rb-range" min="5" max="110" value="35" />
+          </div>
+          <div class="ng-rb-field">
+            <span>{t.featherLbl}: <strong id="rbFeatherVal">18</strong></span>
+            <input type="range" id="rbFeather" class="ng-rb-range" min="0" max="50" value="18" />
+          </div>
+        </div>
+      </div>
+
+      <hr class="ng-rb-sep" />
+
+      <h2 class="ng-rb-h2">{t.studioTitle}</h2>
+      <div class="ng-rb-field">
+        <span>{t.bgLbl}</span>
+        <div class="ng-rb-pills">
+          {bgModes.map((bm, i) => (
+            <button type="button" class={`ng-rb-pill ${i === 0 ? 'is-active' : ''}`} data-rb-bg={bm}>
+              {t.bgModes[bm]}
+            </button>
+          ))}
+        </div>
+        <div class="ng-rb-colors" id="rbBgColorRow" hidden>
+          <label class="ng-rb-color-pick">
+            <input type="color" id="rbBgColor1" value="#059669" />
+            <span>{t.bgColor1}</span>
+          </label>
+          <label class="ng-rb-color-pick" id="rbBgColor2Wrap" hidden>
+            <input type="color" id="rbBgColor2" value="#064e3b" />
+            <span>{t.bgColor2}</span>
+          </label>
+          <div class="ng-rb-grad-dots" id="rbGradDots" hidden>
+            {gradDots.map((gd) => (
+              <button
+                type="button"
+                class="ng-rb-dot"
+                style={`background:${gd.style}`}
+                data-rb-preset={gd.id}
+                title={gd.id}
+              ></button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="ng-rb-field">
+        <span>{t.aspectLbl}</span>
+        <div class="ng-rb-pills">
+          {aspects.map((as, i) => (
+            <button type="button" class={`ng-rb-pill ${i === 0 ? 'is-active' : ''}`} data-rb-aspect={as}>
+              {t.aspects[as]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="ng-rb-row-2">
+        <div class="ng-rb-field">
+          <span>{t.paddingLbl}: <strong id="rbPadVal">4%</strong></span>
+          <input type="range" id="rbPadding" class="ng-rb-range" min="0" max="25" value="4" />
+        </div>
+        <div class="ng-rb-field">
+          <span>{t.shadowLbl}: <strong id="rbShadowVal">0</strong></span>
+          <input type="range" id="rbShadow" class="ng-rb-range" min="0" max="30" value="0" />
+        </div>
+      </div>
+
+      <div class="ng-rb-row-2">
+        <div class="ng-rb-field">
+          <span>{t.stickerLbl}: <strong id="rbStickerVal">0px</strong></span>
+          <input type="range" id="rbSticker" class="ng-rb-range" min="0" max="18" value="0" />
+        </div>
+        <div class="ng-rb-field">
+          <span>{t.stickerColorLbl}</span>
+          <label class="ng-rb-color-pick">
+            <input type="color" id="rbStickerColor" value="#ffffff" />
+            <span>{t.stickerColorLbl}</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="ng-rb-row-3">
+        <div class="ng-rb-field">
+          <span>{t.brightLbl}: <strong id="rbBrightVal">100%</strong></span>
+          <input type="range" id="rbBright" class="ng-rb-range" min="70" max="140" value="100" />
+        </div>
+        <div class="ng-rb-field">
+          <span>{t.contrastLbl}: <strong id="rbContrastVal">100%</strong></span>
+          <input type="range" id="rbContrast" class="ng-rb-range" min="70" max="140" value="100" />
+        </div>
+        <div class="ng-rb-field">
+          <span>{t.satLbl}: <strong id="rbSatVal">100%</strong></span>
+          <input type="range" id="rbSat" class="ng-rb-range" min="50" max="160" value="100" />
+        </div>
+      </div>
+    </article>
+
+    {/* Columna Derecha: Vista Previa & Descarga */}
+    <article class="dv-card ng-rb-card">
+      <div class="dv-card-head">
+        <h2 class="ng-rb-h2"><i class="fa-solid fa-eye"></i> {t.previewTitle}</h2>
+        <div class="ng-rb-tabs">
+          <button type="button" class="dv-btn dv-btn-sm" id="rbCompareBtn">
+            <i class="fa-solid fa-clone"></i>
+            <span>{t.compareBtn}</span>
+          </button>
+          <button type="button" class="dv-btn dv-btn-sm" id="rbCopyBtn">
+            <i class="fa-regular fa-copy"></i>
+            <span>{t.copyImgBtn}</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="ng-rb-stage">
+        <canvas id="rbCanvas" class="ng-rb-canvas" hidden></canvas>
+        <p class="ng-rb-empty" id="rbEmptyHint">{t.emptyHint}</p>
+      </div>
+
+      <div class="ng-rb-actions">
+        <button type="button" class="dv-btn ng-rb-btn-pri" id="rbDlPng">
+          <i class="fa-solid fa-download"></i>
+          <span>{t.dlPng}</span>
+        </button>
+        <button type="button" class="dv-btn dv-btn-sm" id="rbDlWebp">
+          <span>{t.dlWebp}</span>
+        </button>
+        <button type="button" class="dv-btn dv-btn-sm" id="rbDlJpg">
+          <span>{t.dlJpg}</span>
+        </button>
+      </div>
+    </article>
+  </div>
+</section>

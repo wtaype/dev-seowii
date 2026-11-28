@@ -6,7 +6,8 @@
     "lector-md": { "label": "Lector MD", "sub": "Visor Markdown" },
     "seo-test": { "label": "SEO Test", "sub": "Meta & Headers" },
     "speed-test": { "label": "Speed Test", "sub": "Peso & Vitals" },
-    "favicon": { "label": "Favicon .ICO", "sub": "Convertir a .ico" }
+    "favicon": { "label": "Favicon .ICO", "sub": "Convertir a .ico" },
+    "removebg": { "label": "Quitar Fondo", "sub": "IA & Estudio" }
   },
   "util": {
     "temaLuz": "Tema Noche",
