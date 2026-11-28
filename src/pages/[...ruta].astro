@@ -4,6 +4,7 @@
 import Principal from '@layouts/Principal.astro';
 import GeneralPage from '@feature/general/GeneralPage.astro';
 import ImgwiiPage from '@feature/imgwii/ImgwiiPage.astro';
+import FaviconPage from '@feature/favicon/FaviconPage.astro';
 import LectorJsonPage from '@feature/lector-json/LectorJsonPage.astro';
 import LectorMdPage from '@feature/lector-md/LectorMdPage.astro';
 import SeoTestPage from '@feature/seo-test/SeoTestPage.astro';
@@ -21,6 +22,7 @@ export function getStaticPaths() {
   const modulos = [
     { id: 'general', href: '/' },
     { id: 'imgwii', href: '/imgwii' },
+    { id: 'favicon', href: '/favicon' },
     { id: 'lector-json', href: '/lector-json' },
     { id: 'lector-md', href: '/lector-md' },
     { id: 'seo-test', href: '/seo-test' },
@@ -43,6 +45,7 @@ export function getStaticPaths() {
 const PAGES: Record<string, any> = {
   general: GeneralPage,
   imgwii: ImgwiiPage,
+  favicon: FaviconPage,
   'lector-json': LectorJsonPage,
   'lector-md': LectorMdPage,
   'seo-test': SeoTestPage,

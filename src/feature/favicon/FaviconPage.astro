@@ -1,0 +1,264 @@
+---
+// src/feature/favicon/FaviconPage.astro
+import './favicon.css';
+import { getFeatureLang, langPrincipal, type Idioma } from '@idioma';
+
+interface Props {
+  idioma?: Idioma;
+}
+
+const { idioma = langPrincipal } = Astro.props;
+const locales = import.meta.glob<Record<string, any>>('./idioma/*.json', {
+  eager: true,
+  import: 'default'
+});
+const t = getFeatureLang(locales, idioma);
+
+const shapes = ['original', 'soft', 'rounded', 'squircle', 'circle'] as const;
+const bgModes = ['transparent', 'solid', 'gradient'] as const;
+const rotations = ['0', '90', '180', '270'] as const;
+const icoSizes = [16, 32, 48, 64, 128, 256] as const;
+
+const htmlSnippet = `<link rel="icon" href="/favicon.ico" sizes="any" />\n<link rel="apple-touch-icon" href="/apple-touch-icon.png" />\n<link rel="manifest" href="/site.webmanifest" />`;
+
+const i18nPayload = JSON.stringify({
+  copiedMsg: t.copiedMsg,
+  defaultTabTitle: t.defaultTabTitle
+});
+---
+
+<section class="ng-fv-wrap" id="dvFaviconView" data-i18n-fv={i18nPayload}>
+  <article class="dv-card">
+    <header class="dv-card-head">
+      <div class="dv-card-title">
+        <span class="dv-card-ico"><i class="fa-solid fa-icons"></i></span>
+        <div>
+          <h1 class="ng-fv-title">
+            {t.titleStart} <span class="ng-fv-grad">{t.titleAccent}</span>
+          </h1>
+          <p class="ng-fv-sub">{t.sub}</p>
+        </div>
+      </div>
+      <span class="ng-fv-badge">{t.badge}</span>
+    </header>
+  </article>
+
+  <div class="ng-fv-grid">
+    {/* Columna Izquierda: Fuente + Todo Configurable */}
+    <article class="dv-card ng-fv-card">
+      <h2 class="ng-fv-h2">{t.srcTitle}</h2>
+      <div class="ng-fv-tabs">
+        <button type="button" class="dv-btn dv-btn-sm ng-fv-tab is-active" data-fv-mode="image">
+          <i class="fa-solid fa-image"></i>
+          <span>{t.modeImg}</span>
+        </button>
+        <button type="button" class="dv-btn dv-btn-sm ng-fv-tab" data-fv-mode="text">
+          <i class="fa-solid fa-font"></i>
+          <span>{t.modeText}</span>
+        </button>
+      </div>
+
+      <div id="fvImagePane">
+        <div class="ng-fv-drop" id="fvDropZone">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <strong>{t.dropTitle}</strong>
+          <span>{t.dropSub}</span>
+          <input type="file" id="fvFileInput" accept="image/*,.svg" hidden />
+          <div class="ng-fv-drop-actions">
+            <button type="button" class="dv-btn dv-btn-sm" id="fvPickBtn">
+              <i class="fa-solid fa-folder-open"></i>
+              <span>{t.pickBtn}</span>
+            </button>
+            <button type="button" class="dv-btn dv-btn-sm" id="fvClearBtn">
+              <i class="fa-solid fa-rotate-left"></i>
+              <span>{t.clearBtn}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="fvTextPane" hidden>
+        <div class="ng-fv-row-2">
+          <label class="ng-fv-field">
+            <span>{t.textLbl}</span>
+            <input type="text" id="fvIconText" class="dv-input" maxlength="4" value="⚡" />
+          </label>
+          <div class="ng-fv-field">
+            <span>{t.textColorLbl}</span>
+            <label class="ng-fv-color-pick">
+              <input type="color" id="fvTextColor" value="#ffffff" />
+              <span>{t.textColorLbl}</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <hr class="ng-fv-sep" />
+
+      <h2 class="ng-fv-h2">{t.cfgTitle}</h2>
+
+      <div class="ng-fv-field">
+        <span>{t.shapeLbl}</span>
+        <div class="ng-fv-pills">
+          {shapes.map((sh) => (
+            <button type="button" class={`ng-fv-pill ${sh === 'rounded' ? 'is-active' : ''}`} data-fv-shape={sh}>
+              {t.shapes[sh]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="ng-fv-field">
+        <span>{t.bgLbl}</span>
+        <div class="ng-fv-pills">
+          {bgModes.map((bm) => (
+            <button type="button" class={`ng-fv-pill ${bm === 'solid' ? 'is-active' : ''}`} data-fv-bg={bm}>
+              {t.bgModes[bm]}
+            </button>
+          ))}
+        </div>
+        <div class="ng-fv-colors" id="fvBgColorsRow">
+          <label class="ng-fv-color-pick">
+            <input type="color" id="fvBgColor" value="#0f172a" />
+            <span>{t.bgColorLbl}</span>
+          </label>
+          <label class="ng-fv-color-pick" id="fvBgColor2Wrap" hidden>
+            <input type="color" id="fvBgColor2" value="#10b981" />
+            <span>{t.bgColor2Lbl}</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="ng-fv-row-2">
+        <div class="ng-fv-field">
+          <span>{t.paddingLbl}: <strong id="fvPadVal">10%</strong></span>
+          <input type="range" id="fvPadding" class="ng-fv-range" min="0" max="30" value="10" />
+        </div>
+        <div class="ng-fv-field">
+          <span>{t.zoomLbl}: <strong id="fvZoomVal">100%</strong></span>
+          <input type="range" id="fvZoom" class="ng-fv-range" min="80" max="160" value="100" />
+        </div>
+      </div>
+
+      <div class="ng-fv-row-2">
+        <div class="ng-fv-field">
+          <span>{t.rotLbl}</span>
+          <div class="ng-fv-pills">
+            {rotations.map((rot, idx) => (
+              <button type="button" class={`ng-fv-pill ${idx === 0 ? 'is-active' : ''}`} data-fv-rot={rot}>
+                {rot}°
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="ng-fv-field">
+          <span>&nbsp;</span>
+          <label class="ng-fv-check">
+            <input type="checkbox" id="fvCrisp" checked />
+            <span>{t.crispLbl}</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="ng-fv-field">
+        <span>{t.sizesLbl}</span>
+        <div class="ng-fv-sizes-grid">
+          {icoSizes.map((sz) => (
+            <label class="ng-fv-size-chk">
+              <input
+                type="checkbox"
+                data-fv-size={sz}
+                checked={sz === 16 || sz === 32 || sz === 48}
+              />
+              <span>{sz}×{sz}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+    </article>
+
+    {/* Columna Derecha: Vista Previa Real + Descargas + HTML */}
+    <div class="ng-fv-right">
+      <article class="dv-card ng-fv-card">
+        <h2 class="ng-fv-h2"><i class="fa-solid fa-window-maximize"></i> {t.previewTitle}</h2>
+
+        <input type="text" id="fvTabTitle" class="dv-input" value={t.defaultTabTitle} placeholder={t.tabNamePh} />
+
+        <div class="ng-fv-tabs-sim">
+          <div class="ng-fv-browser is-light">
+            <span class="ng-fv-browser-lbl">{t.tabLight}</span>
+            <div class="ng-fv-browser-tab">
+              <img id="fvTabImgLight" alt="16x16 preview" />
+              <span data-fv-tab-text>{t.defaultTabTitle}</span>
+              <i class="fa-solid fa-xmark"></i>
+            </div>
+          </div>
+          <div class="ng-fv-browser is-dark">
+            <span class="ng-fv-browser-lbl">{t.tabDark}</span>
+            <div class="ng-fv-browser-tab">
+              <img id="fvTabImgDark" alt="16x16 preview" />
+              <span data-fv-tab-text>{t.defaultTabTitle}</span>
+              <i class="fa-solid fa-xmark"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="ng-fv-meta-row">
+          <span>{t.sizesPreviewLbl}</span>
+          <span>{t.icoWeightLbl}: <strong id="fvIcoWeight">—</strong></span>
+        </div>
+
+        <div class="ng-fv-res-grid">
+          <div class="ng-fv-res-item">
+            <img id="fvPrev16" width="16" height="16" alt="16x16" />
+            <span>16×16</span>
+          </div>
+          <div class="ng-fv-res-item">
+            <img id="fvPrev32" width="32" height="32" alt="32x32" />
+            <span>32×32</span>
+          </div>
+          <div class="ng-fv-res-item">
+            <img id="fvPrev48" width="48" height="48" alt="48x48" />
+            <span>48×48</span>
+          </div>
+          <div class="ng-fv-res-item">
+            <img id="fvPrev180" width="56" height="56" alt="180x180" />
+            <span>180×180</span>
+          </div>
+        </div>
+
+        <div class="ng-fv-actions">
+          <button type="button" class="dv-btn ng-fv-btn-pri" id="fvDlIco">
+            <i class="fa-solid fa-download"></i>
+            <span>{t.dlIco}</span>
+          </button>
+          <button type="button" class="dv-btn dv-btn-sm" id="fvDl180">
+            <i class="fa-brands fa-apple"></i>
+            <span>{t.dl180}</span>
+          </button>
+          <button type="button" class="dv-btn dv-btn-sm" id="fvDl192">
+            <span>{t.dl192}</span>
+          </button>
+          <button type="button" class="dv-btn dv-btn-sm" id="fvDl512">
+            <span>{t.dl512}</span>
+          </button>
+          <button type="button" class="dv-btn dv-btn-sm" id="fvDlManifest">
+            <i class="fa-solid fa-file-code"></i>
+            <span>{t.dlManifest}</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="dv-card ng-fv-card">
+        <div class="dv-card-head">
+          <h2 class="ng-fv-h2"><i class="fa-solid fa-code"></i> {t.htmlTitle}</h2>
+          <button type="button" class="dv-btn dv-btn-sm" id="fvCopyHtml">
+            <i class="fa-regular fa-copy"></i>
+            <span>{t.copyHtml}</span>
+          </button>
+        </div>
+        <pre class="ng-fv-code" id="fvHtmlSnippet">{htmlSnippet}</pre>
+      </article>
+    </div>
+  </div>
+</section>

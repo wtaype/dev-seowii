@@ -5,7 +5,8 @@
     "lector-json": { "label": "Lector JSON", "sub": "Validar & Árbol" },
     "lector-md": { "label": "Lector MD", "sub": "Visor Markdown" },
     "seo-test": { "label": "SEO Test", "sub": "Meta & Headers" },
-    "speed-test": { "label": "Speed Test", "sub": "Peso & Vitals" }
+    "speed-test": { "label": "Speed Test", "sub": "Peso & Vitals" },
+    "favicon": { "label": "Favicon .ICO", "sub": "Convertir a .ico" }
   },
   "util": {
     "temaLuz": "Tema Noche",

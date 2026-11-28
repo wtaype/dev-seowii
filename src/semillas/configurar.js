@@ -25,6 +25,7 @@ export const configurar = {
     lectorMd: '/lector-md',
     seoTest: '/seo-test',
     speedTest: '/speed-test',
+    favicon: '/favicon',
     ajustes: '/ajustes',
     aprender: '/aprender'
   },
@@ -33,6 +34,7 @@ export const configurar = {
   navPrincipal: [
     { id: 'general', href: '/', icono: 'fa-solid fa-layer-group' },
     { id: 'imgwii', href: '/imgwii', icono: 'fa-solid fa-image' },
+    { id: 'favicon', href: '/favicon', icono: 'fa-solid fa-icons' },
     { id: 'lector-json', href: '/lector-json', icono: 'fa-solid fa-code' },
     { id: 'lector-md', href: '/lector-md', icono: 'fa-solid fa-file-lines' },
     { id: 'seo-test', href: '/seo-test', icono: 'fa-solid fa-magnifying-glass-chart' },
