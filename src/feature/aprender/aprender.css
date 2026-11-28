@@ -650,6 +650,18 @@
   margin-right: 0.45vh;
 }
 
+.dv-btn-cf {
+  border-color: rgba(249, 115, 22, 0.38);
+  background: rgba(249, 115, 22, 0.09);
+  color: #fb923c;
+}
+
+.dv-btn-cf:hover {
+  border-color: #f97316;
+  background: rgba(249, 115, 22, 0.18);
+  color: #fed7aa;
+}
+
 .dv-btn-ac {
   border-color: rgba(16, 185, 129, 0.35);
   background: rgba(16, 185, 129, 0.08);
@@ -660,6 +672,18 @@
   border-color: #10b981;
   background: rgba(16, 185, 129, 0.16);
   color: #6ee7b7;
+}
+
+.dv-btn-api {
+  border-color: rgba(56, 189, 248, 0.38);
+  background: rgba(56, 189, 248, 0.09);
+  color: #38bdf8;
+}
+
+.dv-btn-api:hover {
+  border-color: #0ea5e9;
+  background: rgba(56, 189, 248, 0.18);
+  color: #bae6fd;
 }
 
 .dv-ap-link-group {

@@ -71,6 +71,7 @@
     "grpCf": "Cloudflare",
     "grpFb": "Firebase",
     "grpAppCheck": "App Check / reCAPTCHA",
+    "grpApis": "Google & Gemini APIs",
     "btnWorkers": "Workers",
     "btnRedeploy": "Redeploy / Settings",
     "btnAnalytics": "Web Analytics",
@@ -81,7 +82,10 @@
     "btnAuth": "Authentication",
     "btnRecapCreate": "Create reCAPTCHA",
     "btnRecapPanel": "reCAPTCHA Console",
-    "btnRecapKeys": "Edit Domains (Keys)"
+    "btnRecapKeys": "Edit Domains (Keys)",
+    "btnPsDocs": "PageSpeed Docs",
+    "btnPsCloud": "PageSpeed Console",
+    "btnGeminiKeys": "Gemini API Keys"
   },
   "cfHelper": {
     "title": "Direct Links Generator for Your Cloudflare",
