@@ -612,12 +612,54 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.dv-ap-split-links {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.8vh;
+.dv-ap-cfb-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r_s);
+  background: var(--bg1);
+}
+
+.dv-ap-cfb-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dv-ap-cfb-table th,
+.dv-ap-cfb-table td {
+  padding: 0.9vh 1.1vh;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.dv-ap-cfb-table tr:last-child th,
+.dv-ap-cfb-table tr:last-child td {
+  border-bottom: none;
+}
+
+.dv-ap-cfb-table th {
+  width: 170px;
+  text-align: left;
+  font-size: var(--fz_s1);
+  font-weight: 700;
+  color: var(--tx2);
+  white-space: nowrap;
+}
+
+.dv-ap-cfb-table th i {
+  color: var(--primary);
+  margin-right: 0.45vh;
+}
+
+.dv-btn-ac {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.08);
+  color: #34d399;
+}
+
+.dv-btn-ac:hover {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
 }
 
 .dv-ap-link-group {

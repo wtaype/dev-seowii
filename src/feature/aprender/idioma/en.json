@@ -60,14 +60,17 @@
     }
   },
   "cfbHelper": {
-    "title": "Direct Links Hub: Cloudflare (left) + Firebase (right)",
+    "title": "Direct Links Hub: Cloudflare + Firebase + App Check",
     "desc": "Enter your Project ID, Cloudflare Account ID, and optional Firebase ID (defaults to Project ID when empty). Saved locally in your browser only.",
     "projLabel": "Project ID",
-    "projPlaceholder": "e.g. tourswii",
+    "projPlaceholder": "e.g. pagewii",
     "cfLabel": "Cloudflare Account ID",
     "cfPlaceholder": "e.g. a1b2c3d4e5f60718293a4b5c6d7e8f90",
     "fbLabel": "Firebase ID (optional)",
     "fbPlaceholder": "Blank = uses Project ID",
+    "grpCf": "Cloudflare",
+    "grpFb": "Firebase",
+    "grpAppCheck": "App Check / reCAPTCHA",
     "btnWorkers": "Workers",
     "btnRedeploy": "Redeploy / Settings",
     "btnAnalytics": "Web Analytics",
@@ -75,7 +78,10 @@
     "btnR2": "R2 API Tokens",
     "btnFbRules": "Firebase Rules",
     "btnFirestore": "Firestore",
-    "btnAuth": "Authentication"
+    "btnAuth": "Authentication",
+    "btnRecapCreate": "Create reCAPTCHA",
+    "btnRecapPanel": "reCAPTCHA Console",
+    "btnRecapKeys": "Edit Domains (Keys)"
   },
   "cfHelper": {
     "title": "Direct Links Generator for Your Cloudflare",
@@ -337,7 +343,7 @@
       "badge": "Tutorial 8 of 8 · Unified Console",
       "title": "Cloudflare + Firebase: Direct Links & Snippets",
       "desc": "Jump in 1 click to your key Cloudflare panels (Workers, Redeploy, Web Analytics, Email Routing & R2 Tokens) and Firebase panels (Rules, Firestore & Auth).",
-      "example": "John manages 'tourswii' across Cloudflare and Firebase: he enters his IDs once above and opens Rules, Workers or R2 Tokens in one click.",
+      "example": "John manages 'pagewii' across Cloudflare, Firebase and App Check: he enters his IDs once above and opens Rules, Workers, R2 or reCAPTCHA in one click.",
       "steps": [
         {
           "title": "Step 1 · Fast CLI Redeploy (Wrangler)",
