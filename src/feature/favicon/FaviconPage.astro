@@ -23,7 +23,8 @@ const htmlSnippet = `<link rel="icon" href="/favicon.ico" sizes="any" />\n<link 
 
 const i18nPayload = JSON.stringify({
   copiedMsg: t.copiedMsg,
-  defaultTabTitle: t.defaultTabTitle
+  defaultTabTitle: t.defaultTabTitle,
+  cropLabels: t.cropLabels
 });
 ---
 
@@ -68,6 +69,10 @@ const i18nPayload = JSON.stringify({
             <button type="button" class="dv-btn dv-btn-sm" id="fvPickBtn">
               <i class="fa-solid fa-folder-open"></i>
               <span>{t.pickBtn}</span>
+            </button>
+            <button type="button" class="dv-btn dv-btn-sm" id="fvCropBtn" hidden>
+              <i class="fa-solid fa-crop-simple"></i>
+              <span>{t.cropBtn}</span>
             </button>
             <button type="button" class="dv-btn dv-btn-sm" id="fvClearBtn">
               <i class="fa-solid fa-rotate-left"></i>

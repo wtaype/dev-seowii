@@ -5,11 +5,13 @@ interface Props {
   tutorialId: string;
   snippets: string[];
   showCfHelper?: boolean;
+  showCfFbHelper?: boolean;
 }
 
-const { t, tutorialId, snippets, showCfHelper = false } = Astro.props;
+const { t, tutorialId, snippets, showCfHelper = false, showCfFbHelper = false } = Astro.props;
 const tut = t.tutorials[tutorialId];
 const cf = t.cfHelper || {};
+const cfb = t.cfbHelper || {};
 ---
 
 <div class="dv-ap-panel" data-ap-panel={tutorialId} hidden>
@@ -93,6 +95,79 @@ const cf = t.cfHelper || {};
           <span>{cf.btnResendKeys}</span>
           <i class="fa-solid fa-arrow-up-right-from-square"></i>
         </a>
+      </div>
+    </section>
+  )}
+
+  {/* Generador dual de links directos Cloudflare (izquierda) + Firebase (derecha) */}
+  {showCfFbHelper && (
+    <section class="dv-ap-cf-box" data-ap-item data-search={`cloudflare firebase workers redeploy beacon web analytics email routing r2 tokens rules firestore auth ${cfb.title || ''}`.toLowerCase()}>
+      <div class="dv-ap-cf-head">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <div>
+          <h3>{cfb.title}</h3>
+          <p>{cfb.desc}</p>
+        </div>
+      </div>
+      <div class="dv-ap-cf-inputs dv-ap-cf-inputs-3">
+        <label class="dv-ap-cf-field">
+          <span>{cfb.projLabel}</span>
+          <input type="text" class="dv-input dv-ap-proj-id" placeholder={cfb.projPlaceholder} autocomplete="off" />
+        </label>
+        <label class="dv-ap-cf-field">
+          <span>{cfb.cfLabel}</span>
+          <input type="text" class="dv-input dv-ap-cf-id" placeholder={cfb.cfPlaceholder} autocomplete="off" />
+        </label>
+        <label class="dv-ap-cf-field">
+          <span>{cfb.fbLabel}</span>
+          <input type="text" class="dv-input dv-ap-fb-id" placeholder={cfb.fbPlaceholder} autocomplete="off" />
+        </label>
+      </div>
+      <div class="dv-ap-split-links">
+        <div class="dv-ap-link-group">
+          <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer" class="dv-btn dv-btn-sm dv-btn-pri" data-cfb-tpl="https://dash.cloudflare.com/{cf}/workers-and-pages" data-cfb-fallback="https://dash.cloudflare.com/">
+            <i class="fa-solid fa-cloud-bolt"></i>
+            <span>{cfb.btnWorkers}</span>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+          <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer" class="dv-btn dv-btn-sm" data-cfb-tpl="https://dash.cloudflare.com/{cf}/workers/services/view/{proj}/production/settings" data-cfb-acct="https://dash.cloudflare.com/{cf}/workers-and-pages" data-cfb-fallback="https://dash.cloudflare.com/">
+            <i class="fa-solid fa-rotate"></i>
+            <span>{cfb.btnRedeploy}</span>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+          <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer" class="dv-btn dv-btn-sm" data-cfb-tpl="https://dash.cloudflare.com/{cf}/web-analytics/sites" data-cfb-fallback="https://dash.cloudflare.com/">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>{cfb.btnAnalytics}</span>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+          <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer" class="dv-btn dv-btn-sm" data-cfb-tpl="https://dash.cloudflare.com/{cf}/email-service/routing" data-cfb-fallback="https://dash.cloudflare.com/">
+            <i class="fa-solid fa-envelope"></i>
+            <span>{cfb.btnEmail}</span>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+          <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer" class="dv-btn dv-btn-sm" data-cfb-tpl="https://dash.cloudflare.com/{cf}/r2/api-tokens" data-cfb-fallback="https://dash.cloudflare.com/">
+            <i class="fa-solid fa-key"></i>
+            <span>{cfb.btnR2}</span>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+        <div class="dv-ap-link-group">
+          <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer" class="dv-btn dv-btn-sm dv-btn-fb" data-cfb-tpl="https://console.firebase.google.com/u/0/project/{fb}/firestore/databases/-default-/security/rules" data-cfb-fallback="https://console.firebase.google.com/">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>{cfb.btnFbRules}</span>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+          <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer" class="dv-btn dv-btn-sm dv-btn-fb" data-cfb-tpl="https://console.firebase.google.com/u/0/project/{fb}/firestore" data-cfb-fallback="https://console.firebase.google.com/">
+            <i class="fa-solid fa-database"></i>
+            <span>{cfb.btnFirestore}</span>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+          <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer" class="dv-btn dv-btn-sm dv-btn-fb" data-cfb-tpl="https://console.firebase.google.com/u/0/project/{fb}/authentication/users" data-cfb-fallback="https://console.firebase.google.com/">
+            <i class="fa-solid fa-users"></i>
+            <span>{cfb.btnAuth}</span>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
       </div>
     </section>
   )}

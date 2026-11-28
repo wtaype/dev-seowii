@@ -52,7 +52,30 @@
       "label": "7. Worker + Resend",
       "sub": "Forms to your Gmail",
       "gold": "Never prefix your Resend API key with PUBLIC_ in .env. Store it as a Secret in Cloudflare Workers and always include a User-Agent header."
+    },
+    "t8_cf_firebase": {
+      "label": "8. Cloudflare + Firebase",
+      "sub": "Direct Links & Deploy",
+      "gold": "If your Cloudflare Worker and Firebase project share the same ID, just fill in 'Project ID' and leave 'Firebase ID' blank to open all consoles in 1 click."
     }
+  },
+  "cfbHelper": {
+    "title": "Direct Links Hub: Cloudflare (left) + Firebase (right)",
+    "desc": "Enter your Project ID, Cloudflare Account ID, and optional Firebase ID (defaults to Project ID when empty). Saved locally in your browser only.",
+    "projLabel": "Project ID",
+    "projPlaceholder": "e.g. tourswii",
+    "cfLabel": "Cloudflare Account ID",
+    "cfPlaceholder": "e.g. a1b2c3d4e5f60718293a4b5c6d7e8f90",
+    "fbLabel": "Firebase ID (optional)",
+    "fbPlaceholder": "Blank = uses Project ID",
+    "btnWorkers": "Workers",
+    "btnRedeploy": "Redeploy / Settings",
+    "btnAnalytics": "Web Analytics",
+    "btnEmail": "Email Routing",
+    "btnR2": "R2 API Tokens",
+    "btnFbRules": "Firebase Rules",
+    "btnFirestore": "Firestore",
+    "btnAuth": "Authentication"
   },
   "cfHelper": {
     "title": "Direct Links Generator for Your Cloudflare",
@@ -306,6 +329,29 @@
         {
           "title": "Step 3 · Connect your HTML + JS form with Honeypot",
           "desc": "Add a hidden bot-trap input (name='website') and POST form data to your Worker (custom domain or workers.dev):",
+          "codeIndex": 2
+        }
+      ]
+    },
+    "t8_cf_firebase": {
+      "badge": "Tutorial 8 of 8 · Unified Console",
+      "title": "Cloudflare + Firebase: Direct Links & Snippets",
+      "desc": "Jump in 1 click to your key Cloudflare panels (Workers, Redeploy, Web Analytics, Email Routing & R2 Tokens) and Firebase panels (Rules, Firestore & Auth).",
+      "example": "John manages 'tourswii' across Cloudflare and Firebase: he enters his IDs once above and opens Rules, Workers or R2 Tokens in one click.",
+      "steps": [
+        {
+          "title": "Step 1 · Fast CLI Redeploy (Wrangler)",
+          "desc": "Deploy or update your Worker/Pages directly from your terminal anytime:",
+          "codeIndex": 0
+        },
+        {
+          "title": "Step 2 · Embed Cloudflare Web Analytics (Beacon JS)",
+          "desc": "Grab your token from the 'Web Analytics' button above and paste this snippet into your main Layout:",
+          "codeIndex": 1
+        },
+        {
+          "title": "Step 3 · Secure Firestore Rules Baseline",
+          "desc": "Open 'Firebase Rules' above and protect your collections by requiring authentication:",
           "codeIndex": 2
         }
       ]

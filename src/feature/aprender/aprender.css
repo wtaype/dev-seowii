@@ -608,8 +608,40 @@
   gap: 0.6vh;
 }
 
+.dv-ap-cf-inputs-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.dv-ap-split-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8vh;
+}
+
+.dv-ap-link-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55vh;
+}
+
+.dv-btn-fb {
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.08);
+  color: #fbbf24;
+}
+
+.dv-btn-fb:hover {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.16);
+  color: #fde68a;
+}
+
 @media (max-width: 900px) {
-  .dv-ap-cf-inputs {
+  .dv-ap-cf-inputs,
+  .dv-ap-cf-inputs-3 {
     grid-template-columns: 1fr;
   }
 }

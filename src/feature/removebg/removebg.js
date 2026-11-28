@@ -1,5 +1,6 @@
 // src/feature/removebg/removebg.js
 import { savels, getls } from '@widev/storage.js';
+import { openCropModal } from '@widev/cropper.js';
 import {
   runAiRemoval,
   sampleCornerColor,
@@ -68,11 +69,13 @@ export function initRemovebg() {
     if (!originalImg) {
       canvas.hidden = true;
       if ($('rbEmptyHint')) $('rbEmptyHint').hidden = false;
+      if ($('rbCropBtn')) $('rbCropBtn').hidden = true;
       return;
     }
 
     canvas.hidden = false;
     if ($('rbEmptyHint')) $('rbEmptyHint').hidden = true;
+    if ($('rbCropBtn')) $('rbCropBtn').hidden = false;
 
     if (showOriginal) {
       renderStudioCanvas(canvas, originalImg, { ...state, bgMode: 'transparent', shadow: 0, sticker: 0, padding: 0 });
@@ -232,6 +235,20 @@ export function initRemovebg() {
 
   // Subida, Drag & Drop y Ctrl + V
   $('rbPickBtn')?.addEventListener('click', (e) => { e.stopPropagation(); $('rbFileInput')?.click(); });
+  $('rbCropBtn')?.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    const srcImg = cutoutCanvas || originalImg;
+    if (!srcImg) return;
+    const cropped = await openCropModal(srcImg, { initialMode: 'rect', labels: i18n.cropLabels });
+    if (!cropped) return;
+    if (cutoutCanvas) {
+      cutoutCanvas = cropped;
+    } else {
+      originalImg = cropped;
+      originalBlobOrUrl = await (await fetch(cropped.src)).blob();
+    }
+    render();
+  });
   $('rbFileInput')?.addEventListener('change', (e) => loadFile(e.target.files?.[0]));
   $('rbClearBtn')?.addEventListener('click', (e) => {
     e.stopPropagation();

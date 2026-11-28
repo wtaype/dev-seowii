@@ -9,7 +9,8 @@ export const APRENDER_SECCIONES = [
   { id: 't4_cloudflare', icono: 'fa-solid fa-cloud-bolt' },
   { id: 't5_combo', icono: 'fa-solid fa-rocket' },
   { id: 't6_email_routing', icono: 'fa-solid fa-envelope-open-text' },
-  { id: 't7_resend_worker', icono: 'fa-solid fa-paper-plane' }
+  { id: 't7_resend_worker', icono: 'fa-solid fa-paper-plane' },
+  { id: 't8_cf_firebase', icono: 'fa-solid fa-diagram-project' }
 ];
 
 export const RECURSOS_LINKS = {
@@ -159,5 +160,10 @@ export const SNIPPETS_TUTORIALES = {
     '// Secrets en Cloudflare Worker -> Settings -> Variables and Secrets\nRESEND_CONTACTO = re_tu_clave_sending_access\nCORREO_REENVIO  = juan.dev@gmail.com',
     'const ORIGIN_RE = /^https:\\/\\/([a-z0-9-]+\\.)?mi-negocio\\.com$|^http:\\/\\/(localhost|127\\.0\\.0\\.1)(:\\d+)?$/i;\n\nexport default {\n  async fetch(request, env) {\n    const origin = request.headers.get("Origin") || "";\n    if (request.method === "OPTIONS") {\n      return new Response(null, { status: 204, headers: { "Access-Control-Allow-Origin": origin, "Access-Control-Allow-Methods": "POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type" } });\n    }\n    if (request.method !== "POST" || (origin && !ORIGIN_RE.test(origin))) {\n      return Response.json({ ok: false }, { status: 403 });\n    }\n    const body = await request.json();\n    if (body.website) return Response.json({ ok: true }); // Honeypot\n\n    const res = await fetch("https://api.resend.com/emails", {\n      method: "POST",\n      headers: {\n        Authorization: `Bearer ${env.RESEND_CONTACTO}`,\n        "Content-Type": "application/json",\n        "User-Agent": "mi-negocio-correo/1.0"\n      },\n      body: JSON.stringify({\n        from: `${body.app || "mi-negocio.com"} <contacto@mi-negocio.com>`,\n        to: [env.CORREO_REENVIO],\n        subject: `${body.app || "mi-negocio.com"} — ${body.asunto || "Nuevo mensaje"}`,\n        html: `<p><b>${body.nombre}</b> (${body.correo}):</p><p>${body.mensaje}</p>`,\n        reply_to: body.correo\n      })\n    });\n    return Response.json(await res.json(), { status: res.status, headers: { "Access-Control-Allow-Origin": origin } });\n  }\n};',
     '<input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />\n\n// En tu JS del formulario:\nawait fetch("https://correo.mi-negocio.com", {\n  method: "POST",\n  headers: { "Content-Type": "application/json" },\n  body: JSON.stringify({ app: "mi-negocio.com", ...datosFormulario })\n});'
+  ],
+  t8_cf_firebase: [
+    'pnpm build && npx wrangler deploy\n# Si solo quieres subir assets estáticos sin worker:\nnpx wrangler pages deploy dist --project-name=mi-proyecto',
+    '<!-- Pega antes de </body> en tu Layout principal -->\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "TU_BEACON_TOKEN"}\'></script>',
+    'rules_version = "2";\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /{document=**} {\n      allow read, write: if request.auth != null;\n    }\n  }\n}'
   ]
 };

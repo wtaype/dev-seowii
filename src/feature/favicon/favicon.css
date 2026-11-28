@@ -7,6 +7,10 @@
   padding-block: 1vh;
 }
 
+.ng-fv-wrap [hidden] {
+  display: none !important;
+}
+
 .ng-fv-title {
   margin: 0;
   font-size: var(--fz_h2);

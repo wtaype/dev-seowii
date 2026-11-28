@@ -1,6 +1,7 @@
 // src/feature/favicon/favicon.js
 import { savels, getls } from '@widev/storage.js';
 import { wicopy } from '@widev/copy.js';
+import { openCropModal } from '@widev/cropper.js';
 import {
   drawMasterIconCanvas,
   renderResizedCanvas,
@@ -46,6 +47,7 @@ export function initFavicon() {
     setActive('[data-fv-mode]', 'fvMode', state.sourceMode);
     if ($('fvImagePane')) $('fvImagePane').hidden = state.sourceMode !== 'image';
     if ($('fvTextPane')) $('fvTextPane').hidden = state.sourceMode !== 'text';
+    if ($('fvCropBtn')) $('fvCropBtn').hidden = !loadedImg;
   };
 
   const syncBgUI = () => {
@@ -184,11 +186,21 @@ export function initFavicon() {
 
   // Subida, Drag & Drop y Ctrl + V
   $('fvPickBtn')?.addEventListener('click', (e) => { e.stopPropagation(); $('fvFileInput')?.click(); });
+  $('fvCropBtn')?.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    if (!loadedImg) return;
+    const cropped = await openCropModal(loadedImg, { initialMode: 'circle', labels: i18n.cropLabels });
+    if (cropped) {
+      loadedImg = cropped;
+      render();
+    }
+  });
   $('fvFileInput')?.addEventListener('change', (e) => loadFile(e.target.files?.[0]));
   $('fvClearBtn')?.addEventListener('click', (e) => {
     e.stopPropagation();
     loadedImg = null;
     if ($('fvFileInput')) $('fvFileInput').value = '';
+    syncModeUI();
     render();
   });
 

@@ -4,6 +4,7 @@ import { wicopy } from '@widev/copy.js';
 
 const LS_KEY = 'dev_aprender_tab';
 const LS_CF_KEY = 'dev_aprender_cf';
+const LS_CFB_KEY = 'dev_aprender_cfb';
 
 export function initAprender() {
   const root = document.getElementById('dvAprenderView');
@@ -140,6 +141,50 @@ export function initAprender() {
   syncCfLinks(savedCf.id || '', savedCf.dom || '');
   cfIds.forEach((el) => el.addEventListener('input', () => syncCfLinks(el.value, cfDoms[0]?.value || '')));
   cfDoms.forEach((el) => el.addEventListener('input', () => syncCfLinks(cfIds[0]?.value || '', el.value)));
+
+  // Tutorial 8: Cloudflare (izquierda) + Firebase (derecha)
+  const projInputs = [...root.querySelectorAll('.dv-ap-proj-id')];
+  const fbInputs = [...root.querySelectorAll('.dv-ap-fb-id')];
+  const cfbLinks = [...root.querySelectorAll('[data-cfb-tpl]')];
+
+  const syncCfbLinks = (projVal, cfVal, fbVal) => {
+    const cleanProj = String(projVal || '').trim().replace(/[^a-z0-9-_]/gi, '');
+    const cleanCf = String(cfVal || '').trim().replace(/[^a-z0-9]/gi, '');
+    const cleanFb = String(fbVal || '').trim().replace(/[^a-z0-9-_]/gi, '');
+    const effectiveFb = cleanFb || cleanProj;
+
+    savels(LS_CFB_KEY, { proj: cleanProj, fb: cleanFb });
+    projInputs.forEach((el) => { if (el.value !== cleanProj) el.value = cleanProj; });
+    fbInputs.forEach((el) => { if (el.value !== cleanFb) el.value = cleanFb; });
+
+    cfbLinks.forEach((a) => {
+      const tpl = a.dataset.cfbTpl || '';
+      const acct = a.dataset.cfbAcct || '';
+      const fallback = a.dataset.cfbFallback || '#';
+      let url = fallback;
+
+      if (tpl.includes('{fb}')) {
+        url = effectiveFb ? tpl.replace('{fb}', effectiveFb) : fallback;
+      } else if (tpl.includes('{proj}')) {
+        url = cleanCf && cleanProj
+          ? tpl.replace('{cf}', cleanCf).replace('{proj}', cleanProj)
+          : cleanCf && acct
+            ? acct.replace('{cf}', cleanCf)
+            : fallback;
+      } else if (tpl.includes('{cf}')) {
+        url = cleanCf ? tpl.replace('{cf}', cleanCf) : fallback;
+      }
+
+      a.href = url;
+      a.title = url;
+    });
+  };
+
+  const savedCfb = getls(LS_CFB_KEY) || {};
+  syncCfbLinks(savedCfb.proj || '', savedCf.id || '', savedCfb.fb || '');
+  projInputs.forEach((el) => el.addEventListener('input', () => syncCfbLinks(el.value, cfIds[0]?.value || '', fbInputs[0]?.value || '')));
+  fbInputs.forEach((el) => el.addEventListener('input', () => syncCfbLinks(projInputs[0]?.value || '', cfIds[0]?.value || '', el.value)));
+  cfIds.forEach((el) => el.addEventListener('input', () => syncCfbLinks(projInputs[0]?.value || '', el.value, fbInputs[0]?.value || '')));
 
   activarTab(activeTab);
 }

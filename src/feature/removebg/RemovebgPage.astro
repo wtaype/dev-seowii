@@ -29,7 +29,8 @@ const i18nPayload = JSON.stringify({
   aiLoading: t.aiLoading,
   aiReady: t.aiReady,
   aiError: t.aiError,
-  copiedMsg: t.copiedMsg
+  copiedMsg: t.copiedMsg,
+  cropLabels: t.cropLabels
 });
 ---
 
@@ -62,6 +63,10 @@ const i18nPayload = JSON.stringify({
           <button type="button" class="dv-btn dv-btn-sm" id="rbPickBtn">
             <i class="fa-solid fa-folder-open"></i>
             <span>{t.pickBtn}</span>
+          </button>
+          <button type="button" class="dv-btn dv-btn-sm" id="rbCropBtn" hidden>
+            <i class="fa-solid fa-crop-simple"></i>
+            <span>{t.cropBtn}</span>
           </button>
           <button type="button" class="dv-btn dv-btn-sm" id="rbClearBtn">
             <i class="fa-solid fa-rotate-left"></i>
