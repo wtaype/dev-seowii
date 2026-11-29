@@ -1,0 +1,195 @@
+---
+// src/feature/editarimg/EditarimgPage.astro
+import './editarimg.css';
+import { getFeatureLang, langPrincipal, type Idioma } from '@idioma';
+
+interface Props {
+  idioma?: Idioma;
+}
+
+const { idioma = langPrincipal } = Astro.props;
+const locales = import.meta.glob<Record<string, any>>('./idioma/*.json', {
+  eager: true,
+  import: 'default'
+});
+const t = getFeatureLang(locales, idioma);
+
+const shapes = ['original', 'square', 'rounded', 'circle'] as const;
+const bgModes = ['transparent', 'white', 'solid'] as const;
+const formats = ['webp', 'png', 'jpeg', 'avif'] as const;
+const maxWidths = ['0', '1920', '1080', '800', '512'] as const;
+
+const i18nPayload = JSON.stringify({
+  copiedMsg: t.copiedMsg,
+  dlBtn: t.dlBtn,
+  cropLabels: t.cropLabels
+});
+---
+
+<section class="ng-ed-wrap" id="dvEditarimgView" data-i18n-ed={i18nPayload}>
+  <article class="dv-card">
+    <header class="dv-card-head">
+      <div class="dv-card-title">
+        <span class="dv-card-ico"><i class="fa-solid fa-crop-simple"></i></span>
+        <div>
+          <h1 class="ng-ed-title">
+            {t.titleStart} <span class="ng-ed-grad">{t.titleAccent}</span>
+          </h1>
+          <p class="ng-ed-sub">{t.sub}</p>
+        </div>
+      </div>
+      <span class="ng-ed-badge">{t.badge}</span>
+    </header>
+  </article>
+
+  <div class="ng-ed-grid">
+    {/* Columna Izquierda: Subida + Recorte + Transformar */}
+    <article class="dv-card ng-ed-card">
+      <h2 class="ng-ed-h2">{t.srcTitle}</h2>
+      <div class="ng-ed-drop" id="edDropZone">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+        <strong>{t.dropTitle}</strong>
+        <span>{t.dropSub}</span>
+        <input type="file" id="edFileInput" accept="image/*" hidden />
+        <div class="ng-ed-drop-actions">
+          <button type="button" class="dv-btn dv-btn-sm" id="edPickBtn">
+            <i class="fa-solid fa-folder-open"></i>
+            <span>{t.pickBtn}</span>
+          </button>
+          <button type="button" class="dv-btn dv-btn-sm" id="edClearBtn">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>{t.clearBtn}</span>
+          </button>
+        </div>
+      </div>
+
+      <hr class="ng-ed-sep" />
+
+      <h2 class="ng-ed-h2">{t.cropTitle}</h2>
+      <div class="ng-ed-pills">
+        <button type="button" class="dv-btn dv-btn-sm" data-ed-crop="rect">
+          <i class="fa-regular fa-square"></i>
+          <span>{t.cropRectBtn}</span>
+        </button>
+        <button type="button" class="dv-btn dv-btn-sm" data-ed-crop="circle">
+          <i class="fa-regular fa-circle"></i>
+          <span>{t.cropCircleBtn}</span>
+        </button>
+        <button type="button" class="dv-btn dv-btn-sm" data-ed-crop="lasso">
+          <i class="fa-solid fa-draw-polygon"></i>
+          <span>{t.cropLassoBtn}</span>
+        </button>
+      </div>
+
+      <div class="ng-ed-field">
+        <span>{t.shapeLbl}</span>
+        <div class="ng-ed-pills">
+          {shapes.map((sh, i) => (
+            <button type="button" class={`ng-ed-pill ${i === 0 ? 'is-active' : ''}`} data-ed-shape={sh}>
+              {t.shapes[sh]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="ng-ed-row-2">
+        <div class="ng-ed-field">
+          <span>{t.radiusLbl}: <strong id="edRadiusVal">20%</strong></span>
+          <input type="range" id="edRadius" class="ng-ed-range" min="0" max="50" value="20" />
+        </div>
+        <div class="ng-ed-field">
+          <span>{t.paddingLbl}: <strong id="edPadVal">0%</strong></span>
+          <input type="range" id="edPadding" class="ng-ed-range" min="0" max="20" value="0" />
+        </div>
+      </div>
+
+      <div class="ng-ed-row-2">
+        <div class="ng-ed-field">
+          <span>{t.transformLbl}</span>
+          <div class="ng-ed-pills">
+            <button type="button" class="dv-btn dv-btn-sm" id="edRotBtn">
+              <i class="fa-solid fa-rotate-right"></i>
+              <span>{t.rotBtn}</span>
+            </button>
+            <button type="button" class="dv-btn dv-btn-sm" id="edFlipHBtn">
+              <i class="fa-solid fa-arrows-left-right"></i>
+              <span>{t.flipHBtn}</span>
+            </button>
+            <button type="button" class="dv-btn dv-btn-sm" id="edFlipVBtn">
+              <i class="fa-solid fa-arrows-up-down"></i>
+              <span>{t.flipVBtn}</span>
+            </button>
+          </div>
+        </div>
+        <div class="ng-ed-field">
+          <span>{t.bgLbl}</span>
+          <div class="ng-ed-pills">
+            {bgModes.map((bm, i) => (
+              <button type="button" class={`ng-ed-pill ${i === 0 ? 'is-active' : ''}`} data-ed-bg={bm}>
+                {t.bgModes[bm]}
+              </button>
+            ))}
+            <label class="ng-ed-color-pick" id="edBgColorWrap" hidden>
+              <input type="color" id="edBgColor" value="#0f172a" />
+              <span>{t.bgColorLbl}</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    {/* Columna Derecha: Vista Previa & Exportación Multi-Formato */}
+    <article class="dv-card ng-ed-card">
+      <div class="dv-card-head">
+        <h2 class="ng-ed-h2"><i class="fa-solid fa-eye"></i> {t.previewTitle}</h2>
+        <button type="button" class="dv-btn dv-btn-sm" id="edCopyBtn">
+          <i class="fa-regular fa-copy"></i>
+          <span>{t.copyImgBtn}</span>
+        </button>
+      </div>
+
+      <div class="ng-ed-stage">
+        <canvas id="edCanvas" class="ng-ed-canvas" hidden></canvas>
+        <p class="ng-ed-empty" id="edEmptyHint">{t.emptyHint}</p>
+      </div>
+
+      <div class="ng-ed-meta">
+        <span>{t.dimsLbl}: <strong id="edDimsVal">—</strong></span>
+        <span>{t.sizeLbl}: <strong id="edSizeVal">—</strong></span>
+      </div>
+
+      <div class="ng-ed-field">
+        <span>{t.formatLbl}</span>
+        <div class="ng-ed-pills">
+          {formats.map((fmt, i) => (
+            <button type="button" class={`ng-ed-pill ${i === 0 ? 'is-active' : ''}`} data-ed-fmt={fmt}>
+              {fmt === 'jpeg' ? 'JPG' : fmt.toUpperCase()}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="ng-ed-row-2">
+        <div class="ng-ed-field">
+          <span>{t.maxWLbl}</span>
+          <div class="ng-ed-pills">
+            {maxWidths.map((mw, i) => (
+              <button type="button" class={`ng-ed-pill ${i === 0 ? 'is-active' : ''}`} data-ed-maxw={mw}>
+                {mw === '0' ? t.maxWOrig : `${mw}px`}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="ng-ed-field">
+          <span>{t.qualityLbl}: <strong id="edQualVal">90%</strong></span>
+          <input type="range" id="edQuality" class="ng-ed-range" min="50" max="100" value="90" />
+        </div>
+      </div>
+
+      <button type="button" class="dv-btn ng-ed-btn-pri" id="edDlBtn">
+        <i class="fa-solid fa-download"></i>
+        <span id="edDlText">{t.dlBtn} WEBP</span>
+      </button>
+    </article>
+  </div>
+</section>

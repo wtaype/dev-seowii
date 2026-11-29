@@ -69,10 +69,26 @@ function initGeneral() {
   // 1. Text & Case Studio
   const textArea = document.getElementById('dvGen_textArea');
   const textStats = document.getElementById('dvGen_textStats');
+  const stWords = document.getElementById('dvGen_stWords');
+  const stNoSpace = document.getElementById('dvGen_stNoSpace');
+  const stWithSpace = document.getElementById('dvGen_stWithSpace');
+  const stPara = document.getElementById('dvGen_stPara');
+  const stLines = document.getElementById('dvGen_stLines');
+
   const syncTextStats = () => {
     const v = textArea?.value || '';
     const words = v.trim() ? v.trim().split(/\s+/).length : 0;
-    if (textStats) textStats.textContent = `${v.length} ${msg.chars || 'chars'} · ${words} ${msg.words || 'words'}`;
+    const noSpace = v.replace(/\s/g, '').length;
+    const withSpace = v.length;
+    const paragraphs = v.trim() ? v.trim().split(/\n\s*\n/).filter((p) => p.trim().length > 0).length : 0;
+    const lines = v ? v.split(/\r?\n/).length : 0;
+
+    if (textStats) textStats.textContent = `${withSpace} ${msg.chars || 'chars'} · ${words} ${msg.words || 'words'}`;
+    if (stWords) stWords.textContent = String(words);
+    if (stNoSpace) stNoSpace.textContent = String(noSpace);
+    if (stWithSpace) stWithSpace.textContent = String(withSpace);
+    if (stPara) stPara.textContent = String(paragraphs);
+    if (stLines) stLines.textContent = String(lines);
   };
   syncTextStats();
   textArea?.addEventListener('input', syncTextStats);
@@ -86,8 +102,18 @@ function initGeneral() {
         .toLowerCase()
         .replace(/[^a-z0-9]+(.)/g, (_, c) => c.toUpperCase())
         .replace(/^[A-Z]/, (c) => c.toLowerCase()),
+    snake: (s) =>
+      s
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, ''),
     slug: (s) => slugify(s),
-    clean: (s) => s.replace(/\s+/g, ' ').trim()
+    noAccents: (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''),
+    clean: (s) => s.replace(/\s+/g, ' ').trim(),
+    clear: () => ''
   };
 
   root.querySelectorAll('[data-text-op]').forEach((btn) => {

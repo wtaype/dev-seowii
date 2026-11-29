@@ -148,3 +148,20 @@
 .dv-gen-hidden {
   display: none !important;
 }
+
+.dv-gen-stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7vh 1.2vh;
+  padding: 0.85vh 1.1vh;
+  border-radius: var(--r_m);
+  border: 1px solid var(--border);
+  background: var(--bg1);
+  font-size: var(--fz_s1);
+  color: var(--tx2);
+}
+
+.dv-gen-stats-grid strong {
+  color: var(--primary);
+  font-weight: 700;
+}

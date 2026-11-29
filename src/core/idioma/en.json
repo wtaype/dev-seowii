@@ -2,6 +2,7 @@
   "nav": {
     "general": { "label": "General", "sub": "Dev Tools" },
     "imgwii": { "label": "ImgWii", "sub": "WebP & Resize" },
+    "editarimg": { "label": "Edit Image", "sub": "Crop & WebP" },
     "lector-json": { "label": "JSON Reader", "sub": "Validate & Tree" },
     "lector-md": { "label": "MD Reader", "sub": "Markdown View" },
     "seo-test": { "label": "SEO Audit", "sub": "Meta & Headers" },

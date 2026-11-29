@@ -21,6 +21,7 @@ export const configurar = {
   rutas: {
     general: '/',
     imgwii: '/imgwii',
+    editarimg: '/editarimg',
     favicon: '/favicon',
     removebg: '/removebg',
     lectorJson: '/lector-json',
@@ -35,6 +36,7 @@ export const configurar = {
   navPrincipal: [
     { id: 'general', href: '/', icono: 'fa-solid fa-layer-group' },
     { id: 'imgwii', href: '/imgwii', icono: 'fa-solid fa-image' },
+    { id: 'editarimg', href: '/editarimg', icono: 'fa-solid fa-crop-simple' },
     { id: 'favicon', href: '/favicon', icono: 'fa-solid fa-icons' },
     { id: 'removebg', href: '/removebg', icono: 'fa-solid fa-wand-magic-sparkles' },
     { id: 'lector-json', href: '/lector-json', icono: 'fa-solid fa-code' },

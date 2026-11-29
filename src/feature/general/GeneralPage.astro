@@ -58,8 +58,19 @@ const i18nPayload = JSON.stringify({
         <button type="button" class="dv-chip" data-text-op="lower">{t.text?.lower}</button>
         <button type="button" class="dv-chip" data-text-op="cap">{t.text?.cap}</button>
         <button type="button" class="dv-chip" data-text-op="camel">{t.text?.camel}</button>
+        <button type="button" class="dv-chip" data-text-op="snake">{t.text?.snake}</button>
         <button type="button" class="dv-chip" data-text-op="slug">{t.text?.slug}</button>
+        <button type="button" class="dv-chip" data-text-op="noAccents">{t.text?.noAccents}</button>
         <button type="button" class="dv-chip" data-text-op="clean">{t.text?.clean}</button>
+        <button type="button" class="dv-chip" data-text-op="clear">{t.text?.clear}</button>
+      </div>
+
+      <div class="dv-gen-stats-grid" id="dvGen_statsGrid">
+        <span>{t.text?.statWords}: <strong id="dvGen_stWords">0</strong></span>
+        <span>{t.text?.statNoSpace}: <strong id="dvGen_stNoSpace">0</strong></span>
+        <span>{t.text?.statWithSpace}: <strong id="dvGen_stWithSpace">0</strong></span>
+        <span>{t.text?.statParagraphs}: <strong id="dvGen_stPara">0</strong></span>
+        <span>{t.text?.statLines}: <strong id="dvGen_stLines">0</strong></span>
       </div>
 
       <footer class="dv-gen-foot">
