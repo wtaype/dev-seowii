@@ -147,9 +147,10 @@ export function initAprender() {
   const fbInputs = [...root.querySelectorAll('.dv-ap-fb-id')];
   const cfbLinks = [...root.querySelectorAll('[data-cfb-tpl]')];
 
-  const syncCfbLinks = (projVal, cfVal, fbVal) => {
+  const syncCfbLinks = (projVal, cfVal, domVal, fbVal) => {
     const cleanProj = String(projVal || '').trim().replace(/[^a-z0-9-_]/gi, '');
     const cleanCf = String(cfVal || '').trim().replace(/[^a-z0-9]/gi, '');
+    const cleanDom = String(domVal || '').trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
     const cleanFb = String(fbVal || '').trim().replace(/[^a-z0-9-_]/gi, '');
     const effectiveFb = cleanFb || cleanProj;
 
@@ -165,6 +166,12 @@ export function initAprender() {
 
       if (tpl.includes('{fb}')) {
         url = effectiveFb ? tpl.replace('{fb}', effectiveFb) : fallback;
+      } else if (tpl.includes('{dom}')) {
+        url = cleanCf && cleanDom
+          ? tpl.replace('{cf}', cleanCf).replace('{dom}', cleanDom)
+          : cleanCf && acct
+            ? acct.replace('{cf}', cleanCf)
+            : fallback;
       } else if (tpl.includes('{proj}')) {
         url = cleanCf && cleanProj
           ? tpl.replace('{cf}', cleanCf).replace('{proj}', cleanProj)
@@ -181,10 +188,11 @@ export function initAprender() {
   };
 
   const savedCfb = getls(LS_CFB_KEY) || {};
-  syncCfbLinks(savedCfb.proj || '', savedCf.id || '', savedCfb.fb || '');
-  projInputs.forEach((el) => el.addEventListener('input', () => syncCfbLinks(el.value, cfIds[0]?.value || '', fbInputs[0]?.value || '')));
-  fbInputs.forEach((el) => el.addEventListener('input', () => syncCfbLinks(projInputs[0]?.value || '', cfIds[0]?.value || '', el.value)));
-  cfIds.forEach((el) => el.addEventListener('input', () => syncCfbLinks(projInputs[0]?.value || '', el.value, fbInputs[0]?.value || '')));
+  syncCfbLinks(savedCfb.proj || '', savedCf.id || '', savedCf.dom || '', savedCfb.fb || '');
+  projInputs.forEach((el) => el.addEventListener('input', () => syncCfbLinks(el.value, cfIds[0]?.value || '', cfDoms[0]?.value || '', fbInputs[0]?.value || '')));
+  fbInputs.forEach((el) => el.addEventListener('input', () => syncCfbLinks(projInputs[0]?.value || '', cfIds[0]?.value || '', cfDoms[0]?.value || '', el.value)));
+  cfIds.forEach((el) => el.addEventListener('input', () => syncCfbLinks(projInputs[0]?.value || '', el.value, cfDoms[0]?.value || '', fbInputs[0]?.value || '')));
+  cfDoms.forEach((el) => el.addEventListener('input', () => syncCfbLinks(projInputs[0]?.value || '', cfIds[0]?.value || '', el.value, fbInputs[0]?.value || '')));
 
   activarTab(activeTab);
 }

@@ -109,7 +109,7 @@ const cfb = t.cfbHelper || {};
           <p>{cfb.desc}</p>
         </div>
       </div>
-      <div class="dv-ap-cf-inputs dv-ap-cf-inputs-3">
+      <div class="dv-ap-cf-inputs dv-ap-cf-inputs-4">
         <label class="dv-ap-cf-field">
           <span>{cfb.projLabel}</span>
           <input type="text" class="dv-input dv-ap-proj-id" placeholder={cfb.projPlaceholder} autocomplete="off" />
@@ -117,6 +117,10 @@ const cfb = t.cfbHelper || {};
         <label class="dv-ap-cf-field">
           <span>{cfb.cfLabel}</span>
           <input type="text" class="dv-input dv-ap-cf-id" placeholder={cfb.cfPlaceholder} autocomplete="off" />
+        </label>
+        <label class="dv-ap-cf-field">
+          <span>{cfb.domLabel}</span>
+          <input type="text" class="dv-input dv-ap-cf-dom" placeholder={cfb.domPlaceholder} autocomplete="off" />
         </label>
         <label class="dv-ap-cf-field">
           <span>{cfb.fbLabel}</span>
@@ -153,6 +157,16 @@ const cfb = t.cfbHelper || {};
                   <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer" class="dv-btn dv-btn-sm dv-btn-cf" data-cfb-tpl="https://dash.cloudflare.com/{cf}/r2/api-tokens" data-cfb-fallback="https://dash.cloudflare.com/">
                     <i class="fa-solid fa-key"></i>
                     <span>{cfb.btnR2}</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                  <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer" class="dv-btn dv-btn-sm dv-btn-cf" data-cfb-tpl="https://dash.cloudflare.com/{cf}/workers/d1/create" data-cfb-fallback="https://dash.cloudflare.com/">
+                    <i class="fa-solid fa-database"></i>
+                    <span>{cfb.btnD1Create}</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                  <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer" class="dv-btn dv-btn-sm dv-btn-cf" data-cfb-tpl="https://dash.cloudflare.com/{cf}/{dom}/caching/configuration" data-cfb-acct="https://dash.cloudflare.com/{cf}/domains" data-cfb-fallback="https://dash.cloudflare.com/">
+                    <i class="fa-solid fa-broom"></i>
+                    <span>{cfb.btnPurgeCache}</span>
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                   </a>
                 </div>

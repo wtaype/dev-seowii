@@ -608,8 +608,8 @@
   gap: 0.6vh;
 }
 
-.dv-ap-cf-inputs-3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.dv-ap-cf-inputs-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .dv-ap-cfb-table-wrap {
@@ -707,7 +707,7 @@
 
 @media (max-width: 900px) {
   .dv-ap-cf-inputs,
-  .dv-ap-cf-inputs-3 {
+  .dv-ap-cf-inputs-4 {
     grid-template-columns: 1fr;
   }
 }

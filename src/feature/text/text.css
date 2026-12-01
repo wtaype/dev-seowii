@@ -1,0 +1,239 @@
+/* src/feature/text/text.css */
+
+.ng-tx-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8vh;
+  padding-block: 1vh;
+}
+
+.ng-tx-wrap [hidden] {
+  display: none !important;
+}
+
+.ng-tx-title {
+  margin: 0;
+  font-size: var(--fz_h2);
+  font-weight: 700;
+  color: var(--tx1);
+}
+
+.ng-tx-grad {
+  background: var(--gradient-btn);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ng-tx-sub {
+  margin: 0.3vh 0 0;
+  font-size: var(--fz_s2);
+  color: var(--tx2);
+}
+
+.ng-tx-badge {
+  padding: 0.45vh 1.1vh;
+  border-radius: var(--r_full);
+  background: var(--mco-light);
+  border: 1px solid var(--border-accent);
+  color: var(--primary);
+  font-size: var(--fz_s1);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ng-tx-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 1.8vh;
+  align-items: start;
+}
+
+.ng-tx-card {
+  gap: 1.35vh;
+}
+
+.ng-tx-h2 {
+  margin: 0;
+  font-size: var(--fz_m);
+  font-weight: 700;
+  color: var(--tx1);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7vh;
+}
+
+.ng-tx-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.65vh;
+  padding: 2vh 1.5vh;
+  border-radius: var(--r_m);
+  border: 1.5px dashed var(--border-accent);
+  background: var(--bg1);
+  cursor: pointer;
+  transition: all var(--tr_f);
+}
+
+.ng-tx-drop:hover,
+.ng-tx-drop.is-drag {
+  border-color: var(--primary);
+  background: var(--mco-light);
+}
+
+.ng-tx-drop > i {
+  font-size: 2.5vh;
+  color: var(--primary);
+}
+
+.ng-tx-drop strong {
+  font-size: var(--fz_s2);
+  color: var(--tx1);
+}
+
+.ng-tx-drop span {
+  font-size: var(--fz_s1);
+  color: var(--tx3);
+}
+
+.ng-tx-actions-row,
+.ng-tx-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55vh;
+}
+
+.ng-tx-thumb-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1vh;
+  border-radius: var(--r_m);
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  max-height: 220px;
+  overflow: hidden;
+}
+
+.ng-tx-thumb-box img {
+  max-width: 100%;
+  max-height: 196px;
+  border-radius: var(--r_s);
+  object-fit: contain;
+}
+
+.ng-tx-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65vh;
+  font-size: var(--fz_s2);
+  font-weight: 600;
+  color: var(--tx1);
+  cursor: pointer;
+}
+
+.ng-tx-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+}
+
+.ng-tx-sep {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0.2vh 0;
+}
+
+.ng-tx-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5vh;
+}
+
+.ng-tx-field > span {
+  font-size: var(--fz_s1);
+  font-weight: 600;
+  color: var(--tx2);
+}
+
+.ng-tx-tab.is-active,
+.ng-tx-pill.is-active {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--mco-light);
+}
+
+.ng-tx-pill {
+  padding: 0.45vh 0.9vh;
+  border-radius: var(--r_s);
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  color: var(--tx2);
+  font-family: inherit;
+  font-size: var(--fz_s1);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all var(--tr_f);
+}
+
+.ng-tx-hint {
+  margin: 0;
+  font-size: var(--fz_s1);
+  color: var(--tx3);
+}
+
+.ng-tx-status {
+  margin: 0;
+  font-size: var(--fz_s1);
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.ng-tx-status[data-state="err"] {
+  color: var(--error);
+}
+
+.ng-tx-btn-pri {
+  background: var(--gradient-btn);
+  border-color: transparent;
+  color: #ffffff;
+  font-weight: 700;
+  justify-content: center;
+}
+
+.ng-tx-btn-pri:hover {
+  filter: brightness(1.06);
+  color: #ffffff;
+}
+
+.ng-tx-textarea {
+  width: 100%;
+  min-height: 410px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: var(--fz_s2);
+  line-height: 1.6;
+}
+
+.ng-tx-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8vh;
+}
+
+.ng-tx-stats {
+  font-size: var(--fz_s1);
+  font-weight: 600;
+  color: var(--tx2);
+}
+
+@media (max-width: 960px) {
+  .ng-tx-grid {
+    grid-template-columns: 1fr;
+  }
+}

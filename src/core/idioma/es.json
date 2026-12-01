@@ -3,6 +3,7 @@
     "general": { "label": "General", "sub": "Herramientas" },
     "imgwii": { "label": "ImgWii", "sub": "WebP & Resize" },
     "editarimg": { "label": "Editar Img", "sub": "Recortar & WebP" },
+    "text": { "label": "Img a Texto", "sub": "OCR Tesseract/IA" },
     "lector-json": { "label": "Lector JSON", "sub": "Validar & Árbol" },
     "lector-md": { "label": "Lector MD", "sub": "Visor Markdown" },
     "seo-test": { "label": "SEO Test", "sub": "Meta & Headers" },

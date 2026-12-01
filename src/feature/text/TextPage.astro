@@ -1,0 +1,159 @@
+---
+// src/feature/text/TextPage.astro
+import './text.css';
+import { getFeatureLang, langPrincipal, type Idioma } from '@idioma';
+
+interface Props {
+  idioma?: Idioma;
+}
+
+const { idioma = langPrincipal } = Astro.props;
+const locales = import.meta.glob<Record<string, any>>('./idioma/*.json', {
+  eager: true,
+  import: 'default'
+});
+const t = getFeatureLang(locales, idioma);
+
+const langs = ['spa+eng', 'spa', 'eng'] as const;
+const geminiModes = ['exact', 'clean', 'markdown', 'summary'] as const;
+
+const i18nPayload = JSON.stringify({
+  workingTesseract: t.workingTesseract,
+  workingGemini: t.workingGemini,
+  doneMsg: t.doneMsg,
+  noKeyMsg: t.noKeyMsg,
+  limitMsg: t.limitMsg,
+  copiedMsg: t.copiedMsg,
+  wordsLbl: t.wordsLbl,
+  charsLbl: t.charsLbl,
+  cropLabels: t.cropLabels
+});
+---
+
+<section class="ng-tx-wrap" id="dvTextView" data-i18n-tx={i18nPayload}>
+  <article class="dv-card">
+    <header class="dv-card-head">
+      <div class="dv-card-title">
+        <span class="dv-card-ico"><i class="fa-solid fa-file-waveform"></i></span>
+        <div>
+          <h1 class="ng-tx-title">
+            {t.titleStart} <span class="ng-tx-grad">{t.titleAccent}</span>
+          </h1>
+          <p class="ng-tx-sub">{t.sub}</p>
+        </div>
+      </div>
+      <span class="ng-tx-badge">{t.badge}</span>
+    </header>
+  </article>
+
+  <div class="ng-tx-grid">
+    {/* Columna Izquierda: Imagen + Motor Tesseract / Gemini */}
+    <article class="dv-card ng-tx-card">
+      <h2 class="ng-tx-h2">{t.srcTitle}</h2>
+      <div class="ng-tx-drop" id="txDropZone">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+        <strong>{t.dropTitle}</strong>
+        <span>{t.dropSub}</span>
+        <input type="file" id="txFileInput" accept="image/*" hidden />
+        <div class="ng-tx-actions-row">
+          <button type="button" class="dv-btn dv-btn-sm" id="txPickBtn">
+            <i class="fa-solid fa-folder-open"></i>
+            <span>{t.pickBtn}</span>
+          </button>
+          <button type="button" class="dv-btn dv-btn-sm" id="txCropBtn" hidden>
+            <i class="fa-solid fa-crop-simple"></i>
+            <span>{t.cropBtn}</span>
+          </button>
+          <button type="button" class="dv-btn dv-btn-sm" id="txClearBtn">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>{t.clearBtn}</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="ng-tx-thumb-box" id="txThumbBox" hidden>
+        <img id="txThumbImg" alt="OCR preview" />
+      </div>
+
+      <label class="ng-tx-check">
+        <input type="checkbox" id="txAutoPaste" checked />
+        <span>{t.autoPasteLbl}</span>
+      </label>
+
+      <hr class="ng-tx-sep" />
+
+      <h2 class="ng-tx-h2">{t.engineTitle}</h2>
+      <div class="ng-tx-pills">
+        <button type="button" class="dv-btn dv-btn-sm ng-tx-tab is-active" data-tx-engine="tesseract">
+          <i class="fa-solid fa-microchip"></i>
+          <span>{t.modeTesseract}</span>
+        </button>
+        <button type="button" class="dv-btn dv-btn-sm ng-tx-tab" data-tx-engine="gemini">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>{t.modeGemini}</span>
+        </button>
+      </div>
+
+      <div class="ng-tx-field" id="txTessPane">
+        <span>{t.langLbl}</span>
+        <div class="ng-tx-pills">
+          {langs.map((lg, i) => (
+            <button type="button" class={`ng-tx-pill ${i === 0 ? 'is-active' : ''}`} data-tx-lang={lg}>
+              {t.langs[lg]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="ng-tx-field" id="txGemPane" hidden>
+        <span>{t.geminiModeLbl}</span>
+        <div class="ng-tx-pills">
+          {geminiModes.map((gm, i) => (
+            <button type="button" class={`ng-tx-pill ${i === 0 ? 'is-active' : ''}`} data-tx-gmode={gm}>
+              {t.geminiModes[gm]}
+            </button>
+          ))}
+        </div>
+        <p class="ng-tx-hint"><i class="fa-solid fa-key"></i> {t.geminiHint}</p>
+      </div>
+
+      <button type="button" class="dv-btn ng-tx-btn-pri" id="txRunBtn">
+        <i class="fa-solid fa-bolt"></i>
+        <span>{t.runBtn}</span>
+      </button>
+      <p class="ng-tx-status" id="txStatusMsg" hidden></p>
+    </article>
+
+    {/* Columna Derecha: Resultado Editable */}
+    <article class="dv-card ng-tx-card">
+      <div class="dv-card-head">
+        <h2 class="ng-tx-h2"><i class="fa-solid fa-align-left"></i> {t.outTitle}</h2>
+        <div class="ng-tx-actions-row">
+          <button type="button" class="dv-btn dv-btn-sm" id="txDlTxtBtn">
+            <i class="fa-solid fa-download"></i>
+            <span>{t.dlTxtBtn}</span>
+          </button>
+          <button type="button" class="dv-btn dv-btn-sm" id="txClearOutBtn">
+            <i class="fa-solid fa-eraser"></i>
+            <span>{t.clearOutBtn}</span>
+          </button>
+        </div>
+      </div>
+
+      <textarea
+        id="txOutput"
+        class="dv-textarea ng-tx-textarea"
+        placeholder={t.outPlaceholder}
+        spellcheck="false"
+      ></textarea>
+
+      <footer class="ng-tx-foot">
+        <span class="ng-tx-stats" id="txStats">0 {t.charsLbl} · 0 {t.wordsLbl}</span>
+        <button type="button" class="dv-btn ng-tx-btn-pri" id="txCopyBtn">
+          <i class="fa-regular fa-copy"></i>
+          <span>{t.copyBtn}</span>
+        </button>
+      </footer>
+    </article>
+  </div>
+</section>
