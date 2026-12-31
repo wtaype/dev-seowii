@@ -6,6 +6,7 @@ import GeneralPage from '@feature/general/GeneralPage.astro';
 import ImgwiiPage from '@feature/imgwii/ImgwiiPage.astro';
 import EditarimgPage from '@feature/editarimg/EditarimgPage.astro';
 import TextPage from '@feature/text/TextPage.astro';
+import AudioPage from '@feature/audio/AudioPage.astro';
 import FaviconPage from '@feature/favicon/FaviconPage.astro';
 import RemovebgPage from '@feature/removebg/RemovebgPage.astro';
 import LectorJsonPage from '@feature/lector-json/LectorJsonPage.astro';
@@ -27,6 +28,7 @@ export function getStaticPaths() {
     { id: 'imgwii', href: '/imgwii' },
     { id: 'editarimg', href: '/editarimg' },
     { id: 'text', href: '/text' },
+    { id: 'audio', href: '/audio' },
     { id: 'favicon', href: '/favicon' },
     { id: 'removebg', href: '/removebg' },
     { id: 'lector-json', href: '/lector-json' },
@@ -53,6 +55,7 @@ const PAGES: Record<string, any> = {
   imgwii: ImgwiiPage,
   editarimg: EditarimgPage,
   text: TextPage,
+  audio: AudioPage,
   favicon: FaviconPage,
   removebg: RemovebgPage,
   'lector-json': LectorJsonPage,

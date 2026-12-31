@@ -1,6 +1,6 @@
 {
   "pageTitle": "General · Herramientas Rápidas",
-  "pageDesc": "Text & Case Studio, JSON Formatter, HTTP Status, Tokens .env, Color WCAG y Breakpoints CSS.",
+  "pageDesc": "Estudio de Texto, Hub de Links Directos (Cloudflare, Firebase y App Check), HTTP Status, Tokens .env, Color WCAG y Breakpoints CSS.",
   "text": {
     "title": "Estudio de Texto y Casos",
     "sub": "Transforma, limpia y prepara textos o slugs SEO en un clic",

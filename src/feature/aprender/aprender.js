@@ -1,10 +1,12 @@
 // src/feature/aprender/aprender.js
+// Orquestador del Centro de Aprendizaje (tabs, buscador instantáneo y copia de snippets)
+// Los links dinámicos de Cloudflare, Firebase y App Check los sincroniza @componentes/linksHub.js
+
 import { savels, getls } from '@widev/storage.js';
 import { wicopy } from '@widev/copy.js';
+import { initLinksHub } from '@componentes/linksHub.js';
 
 const LS_KEY = 'dev_aprender_tab';
-const LS_CF_KEY = 'dev_aprender_cf';
-const LS_CFB_KEY = 'dev_aprender_cfb';
 
 export function initAprender() {
   const root = document.getElementById('dvAprenderView');
@@ -26,7 +28,7 @@ export function initAprender() {
 
   const activarTab = (tabId) => {
     activeTab = tabId;
-    savels(LS_KEY, tabId);
+    savels(LS_KEY, tabId, null);
 
     navBtns.forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.apTab === tabId);
@@ -60,7 +62,6 @@ export function initAprender() {
         if (match) panelMatches += 1;
       });
 
-      // Ocultar grupos vacíos dentro de Recursos
       panel.querySelectorAll('[data-ap-group]').forEach((grp) => {
         const hasVisible = [...grp.querySelectorAll('[data-ap-item]')].some((el) => !el.hidden);
         grp.hidden = !hasVisible;
@@ -79,7 +80,6 @@ export function initAprender() {
       }
     });
 
-    // Si la pestaña activa no tiene resultados pero otra sí, saltar automáticamente a la primera con coincidencias
     if (q && totalMatchesInActive === 0 && firstMatchingPanel) {
       activarTab(firstMatchingPanel);
       return;
@@ -112,88 +112,7 @@ export function initAprender() {
     wicopy(text, btn, i18n.copiedMsg || 'Copiado');
   });
 
-  const cfIds = [...root.querySelectorAll('.dv-ap-cf-id')];
-  const cfDoms = [...root.querySelectorAll('.dv-ap-cf-dom')];
-  const cfLinks = [...root.querySelectorAll('[data-cf-tpl]')];
-
-  const syncCfLinks = (idVal, domVal) => {
-    const cleanId = String(idVal || '').trim().replace(/[^a-z0-9]/gi, '');
-    const cleanDom = String(domVal || '').trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
-    savels(LS_CF_KEY, { id: cleanId, dom: cleanDom });
-    cfIds.forEach((el) => { if (el.value !== cleanId) el.value = cleanId; });
-    cfDoms.forEach((el) => { if (el.value !== cleanDom) el.value = cleanDom; });
-    cfLinks.forEach((a) => {
-      const tpl = a.dataset.cfTpl || '';
-      const acct = a.dataset.cfAcct || '';
-      const url = cleanId && (!tpl.includes('{dom}') || cleanDom)
-        ? tpl.replace('{id}', cleanId).replace('{dom}', cleanDom)
-        : cleanId && acct
-          ? acct.replace('{id}', cleanId)
-          : cleanDom && tpl.includes('{dom}')
-            ? tpl.replace('https://dash.cloudflare.com/{id}', 'https://dash.cloudflare.com/?to=/:account').replace('{dom}', cleanDom)
-            : 'https://dash.cloudflare.com/';
-      a.href = url;
-      a.title = url;
-    });
-  };
-
-  const savedCf = getls(LS_CF_KEY) || {};
-  syncCfLinks(savedCf.id || '', savedCf.dom || '');
-  cfIds.forEach((el) => el.addEventListener('input', () => syncCfLinks(el.value, cfDoms[0]?.value || '')));
-  cfDoms.forEach((el) => el.addEventListener('input', () => syncCfLinks(cfIds[0]?.value || '', el.value)));
-
-  // Tutorial 8: Cloudflare (izquierda) + Firebase (derecha)
-  const projInputs = [...root.querySelectorAll('.dv-ap-proj-id')];
-  const fbInputs = [...root.querySelectorAll('.dv-ap-fb-id')];
-  const cfbLinks = [...root.querySelectorAll('[data-cfb-tpl]')];
-
-  const syncCfbLinks = (projVal, cfVal, domVal, fbVal) => {
-    const cleanProj = String(projVal || '').trim().replace(/[^a-z0-9-_]/gi, '');
-    const cleanCf = String(cfVal || '').trim().replace(/[^a-z0-9]/gi, '');
-    const cleanDom = String(domVal || '').trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
-    const cleanFb = String(fbVal || '').trim().replace(/[^a-z0-9-_]/gi, '');
-    const effectiveFb = cleanFb || cleanProj;
-
-    savels(LS_CFB_KEY, { proj: cleanProj, fb: cleanFb });
-    projInputs.forEach((el) => { if (el.value !== cleanProj) el.value = cleanProj; });
-    fbInputs.forEach((el) => { if (el.value !== cleanFb) el.value = cleanFb; });
-
-    cfbLinks.forEach((a) => {
-      const tpl = a.dataset.cfbTpl || '';
-      const acct = a.dataset.cfbAcct || '';
-      const fallback = a.dataset.cfbFallback || '#';
-      let url = fallback;
-
-      if (tpl.includes('{fb}')) {
-        url = effectiveFb ? tpl.replace('{fb}', effectiveFb) : fallback;
-      } else if (tpl.includes('{dom}')) {
-        url = cleanCf && cleanDom
-          ? tpl.replace('{cf}', cleanCf).replace('{dom}', cleanDom)
-          : cleanCf && acct
-            ? acct.replace('{cf}', cleanCf)
-            : fallback;
-      } else if (tpl.includes('{proj}')) {
-        url = cleanCf && cleanProj
-          ? tpl.replace('{cf}', cleanCf).replace('{proj}', cleanProj)
-          : cleanCf && acct
-            ? acct.replace('{cf}', cleanCf)
-            : fallback;
-      } else if (tpl.includes('{cf}')) {
-        url = cleanCf ? tpl.replace('{cf}', cleanCf) : fallback;
-      }
-
-      a.href = url;
-      a.title = url;
-    });
-  };
-
-  const savedCfb = getls(LS_CFB_KEY) || {};
-  syncCfbLinks(savedCfb.proj || '', savedCf.id || '', savedCf.dom || '', savedCfb.fb || '');
-  projInputs.forEach((el) => el.addEventListener('input', () => syncCfbLinks(el.value, cfIds[0]?.value || '', cfDoms[0]?.value || '', fbInputs[0]?.value || '')));
-  fbInputs.forEach((el) => el.addEventListener('input', () => syncCfbLinks(projInputs[0]?.value || '', cfIds[0]?.value || '', cfDoms[0]?.value || '', el.value)));
-  cfIds.forEach((el) => el.addEventListener('input', () => syncCfbLinks(projInputs[0]?.value || '', el.value, cfDoms[0]?.value || '', fbInputs[0]?.value || '')));
-  cfDoms.forEach((el) => el.addEventListener('input', () => syncCfbLinks(projInputs[0]?.value || '', cfIds[0]?.value || '', el.value, fbInputs[0]?.value || '')));
-
+  initLinksHub();
   activarTab(activeTab);
 }
 

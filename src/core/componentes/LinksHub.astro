@@ -1,0 +1,252 @@
+---
+// src/core/componentes/LinksHub.astro
+// Hub reutilizable de Links Directos (Cloudflare + Firebase + App Check + APIs)
+// variant="compact" -> portada General (/) con pestañas y campos opcionales desplegables
+// variant="full"    -> /aprender (Tutorial 8) con tabla completa siempre visible
+import './linksHub.css';
+import { HUB_GROUPS, HUB_LINKS } from '@servicios/linksHubData.js';
+import { buildRuta, getCoreLang, langPrincipal, type Idioma } from '@idioma';
+
+interface Props {
+  idioma?: Idioma;
+  variant?: 'compact' | 'full';
+  showJsonShortcut?: boolean;
+}
+
+const { idioma = langPrincipal, variant = 'compact', showJsonShortcut = false } = Astro.props;
+const lh = getCoreLang(idioma).linksHub || {};
+const labels = lh.buttons || {};
+const groups = lh.groups || {};
+const isCompact = variant === 'compact';
+
+const payload = JSON.stringify({
+  profileNone: lh.profileNone,
+  promptSave: lh.promptSave,
+  confirmDelete: lh.confirmDelete,
+  msgSaved: lh.msgSaved,
+  msgDeleted: lh.msgDeleted,
+  msgCleared: lh.msgCleared,
+  msgExported: lh.msgExported,
+  msgImported: lh.msgImported,
+  msgImportErr: lh.msgImportErr,
+  copiedUrl: lh.copiedUrl,
+  tipPartial: lh.tipPartial,
+  tipFallback: lh.tipFallback,
+  readyFmt: lh.readyFmt
+});
+
+const groupedLinks = HUB_GROUPS.map((g) => ({
+  ...g,
+  label: groups[g.id] || g.id,
+  items: HUB_LINKS.filter((l) => l.group === g.id)
+}));
+---
+
+<section
+  class:list={['dv-lh', isCompact ? 'dv-card' : 'dv-lh-full']}
+  data-links-hub
+  data-lh-variant={variant}
+  data-i18n-lh={payload}
+  data-ap-item={!isCompact ? '' : undefined}
+  data-search={!isCompact ? 'cloudflare firebase app check recaptcha routing emails contacto domain workers r2 d1 analytics pagespeed gemini' : undefined}
+>
+  <header class="dv-lh-head">
+    <div class="dv-lh-title-wrap">
+      {isCompact ? (
+        <span class="dv-card-ico"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+      ) : (
+        <i class="fa-solid fa-wand-magic-sparkles dv-lh-full-ico"></i>
+      )}
+      <div>
+        {isCompact ? <h2>{lh.titleCompact}</h2> : <h3>{lh.titleFull}</h3>}
+        <p>{isCompact ? lh.subCompact : lh.subFull}</p>
+      </div>
+    </div>
+    <span class="dv-pill-status" data-lh-status>{lh.badge}</span>
+  </header>
+
+  {/* Barra Multi-Perfil (100% localStorage) */}
+  <div class="dv-lh-profile-bar">
+    <select class="dv-lh-select" data-lh-profile-select aria-label={lh.profileLabel || 'Perfil'}>
+      <option value="">{lh.profileNone}</option>
+    </select>
+    <button type="button" class="dv-btn dv-btn-sm dv-lh-icon-btn" data-lh-action="save-profile" title={lh.saveProfile}>
+      <i class="fa-solid fa-bookmark"></i>
+      <span>{lh.saveProfile}</span>
+    </button>
+    <button type="button" class="dv-btn dv-btn-sm dv-lh-icon-btn" data-lh-action="delete-profile" title={lh.deleteProfile} aria-label={lh.deleteProfile}>
+      <i class="fa-solid fa-trash"></i>
+    </button>
+    <button type="button" class="dv-btn dv-btn-sm dv-lh-icon-btn" data-lh-action="export-profiles" title={lh.exportBtn} aria-label={lh.exportBtn}>
+      <i class="fa-solid fa-download"></i>
+    </button>
+    <button type="button" class="dv-btn dv-btn-sm dv-lh-icon-btn" data-lh-action="import-profiles" title={lh.importBtn} aria-label={lh.importBtn}>
+      <i class="fa-solid fa-upload"></i>
+    </button>
+    <button type="button" class="dv-btn dv-btn-sm dv-lh-icon-btn" data-lh-action="reset-ids" title={lh.resetBtn} aria-label={lh.resetBtn}>
+      <i class="fa-solid fa-eraser"></i>
+    </button>
+    <input type="file" accept=".json,application/json" data-lh-file hidden />
+  </div>
+
+  {/* 3 Campos Principales */}
+  <div class="dv-lh-inputs">
+    <label class="dv-lh-field">
+      <span>{lh.projLabel}</span>
+      <input type="text" class="dv-input" data-lh-input="proj" placeholder={lh.projPh} autocomplete="off" />
+    </label>
+    <label class="dv-lh-field">
+      <span>{lh.domLabel}</span>
+      <input type="text" class="dv-input" data-lh-input="dom" placeholder={lh.domPh} autocomplete="off" />
+    </label>
+    <label class="dv-lh-field">
+      <span>{lh.cfLabel}</span>
+      <input type="text" class="dv-input" data-lh-input="cf" placeholder={lh.cfPh} autocomplete="off" />
+    </label>
+  </div>
+
+  {/* Toggle de 3 Campos Opcionales en compact; siempre visibles en full */}
+  {isCompact ? (
+    <>
+      <button type="button" class="dv-lh-opt-toggle" data-lh-action="toggle-opts" aria-expanded="false">
+        <i class="fa-solid fa-sliders"></i>
+        <span>{lh.moreIdsBtn}</span>
+        <i class="fa-solid fa-chevron-down dv-lh-chev"></i>
+      </button>
+      <div class="dv-lh-inputs" data-lh-opts-pane hidden>
+        <label class="dv-lh-field">
+          <span>{lh.fbLabel}</span>
+          <input type="text" class="dv-input" data-lh-input="fb" placeholder={lh.fbPh} autocomplete="off" />
+        </label>
+        <label class="dv-lh-field">
+          <span>{lh.zoneLabel}</span>
+          <input type="text" class="dv-input" data-lh-input="zone" placeholder={lh.zonePh} autocomplete="off" />
+        </label>
+        <label class="dv-lh-field">
+          <span>{lh.recapLabel}</span>
+          <input type="text" class="dv-input" data-lh-input="recapKey" placeholder={lh.recapPh} autocomplete="off" />
+        </label>
+      </div>
+    </>
+  ) : (
+    <div class="dv-lh-inputs">
+      <label class="dv-lh-field">
+        <span>{lh.fbLabel}</span>
+        <input type="text" class="dv-input" data-lh-input="fb" placeholder={lh.fbPh} autocomplete="off" />
+      </label>
+      <label class="dv-lh-field">
+        <span>{lh.zoneLabel}</span>
+        <input type="text" class="dv-input" data-lh-input="zone" placeholder={lh.zonePh} autocomplete="off" />
+      </label>
+      <label class="dv-lh-field">
+        <span>{lh.recapLabel}</span>
+        <input type="text" class="dv-input" data-lh-input="recapKey" placeholder={lh.recapPh} autocomplete="off" />
+      </label>
+    </div>
+  )}
+
+  {/* Cuerpo: Pestañas en compact / Tabla completa en full */}
+  {isCompact ? (
+    <>
+      <div class="dv-lh-tabs" role="tablist">
+        {groupedLinks.map((grp, idx) => (
+          <button
+            type="button"
+            role="tab"
+            class={`dv-lh-tab ${idx === 0 ? 'is-active' : ''}`}
+            data-lh-tab={grp.id}
+          >
+            <i class={grp.icono}></i>
+            <span>{grp.label}</span>
+            <em>({grp.items.length})</em>
+          </button>
+        ))}
+      </div>
+
+      {groupedLinks.map((grp, idx) => (
+        <div class="dv-lh-links-grid" data-lh-pane={grp.id} hidden={idx !== 0}>
+          {grp.items.map((link) => (
+            <div
+              class="dv-lh-chip-wrap"
+              data-lh-link
+              data-tone={grp.tone}
+              data-tpl={link.tpl}
+              data-acct={link.acct || ''}
+              data-fallback={link.fallback}
+            >
+              <a href={link.fallback} target="_blank" rel="noopener noreferrer" class="dv-lh-link-a">
+                <i class={link.icono}></i>
+                <span>{labels[link.id] || link.id}</span>
+                <i class="fa-solid fa-arrow-up-right-from-square dv-lh-link-ext"></i>
+              </a>
+              <button
+                type="button"
+                class="dv-lh-copy-btn"
+                data-lh-copy-url={link.fallback}
+                title={lh.copyUrlTip}
+                aria-label={lh.copyUrlTip}
+              >
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+          ))}
+        </div>
+      ))}
+    </>
+  ) : (
+    <div class="dv-lh-table-wrap">
+      <table class="dv-lh-table">
+        <tbody>
+          {groupedLinks.map((grp) => (
+            <tr>
+              <th><i class={grp.icono}></i> {grp.label}</th>
+              <td>
+                <div class="dv-lh-group-flex">
+                  {grp.items.map((link) => (
+                    <div
+                      class="dv-lh-chip-wrap"
+                      data-lh-link
+                      data-tone={grp.tone}
+                      data-tpl={link.tpl}
+                      data-acct={link.acct || ''}
+                      data-fallback={link.fallback}
+                    >
+                      <a href={link.fallback} target="_blank" rel="noopener noreferrer" class="dv-lh-link-a">
+                        <i class={link.icono}></i>
+                        <span>{labels[link.id] || link.id}</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square dv-lh-link-ext"></i>
+                      </a>
+                      <button
+                        type="button"
+                        class="dv-lh-copy-btn"
+                        data-lh-copy-url={link.fallback}
+                        title={lh.copyUrlTip}
+                        aria-label={lh.copyUrlTip}
+                      >
+                        <i class="fa-regular fa-copy"></i>
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+
+  <footer class="dv-lh-foot">
+    <span>{lh.altCopyHint}</span>
+    {showJsonShortcut && (
+      <a href={buildRuta('/lector-json', idioma)} class="dv-lh-json-link" data-astro-prefetch="hover">
+        <i class="fa-solid fa-code"></i>
+        <span>{lh.jsonShortcut}</span>
+      </a>
+    )}
+  </footer>
+</section>
+
+<script>
+  import './linksHub.js';
+</script>

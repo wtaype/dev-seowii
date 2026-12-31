@@ -1,7 +1,7 @@
 {
   "titleStart": "Learn",
   "titleAccent": "Web Dev & SEO",
-  "sub": "Essential resources, recommended fonts, and 7 practical tutorials from zero to production.",
+  "sub": "Essential resources, recommended fonts, and 9 practical tutorials from zero to production.",
   "searchPlaceholder": "Search resource, framework, font or command (e.g. astro, cloudflare, poppins)...",
   "clearSearch": "Clear",
   "goldTitle": "Golden Tip",
@@ -12,6 +12,7 @@
   "exampleLabel": "Practical example:",
   "emptyTitle": "No matches found for your search",
   "emptyDesc": "Try terms like Astro, Firebase, Vercel, Cloudflare, Poppins or Font Awesome.",
+  "checklistTitle": "Pre-Launch Checklist",
   "nav": {
     "recursos": {
       "label": "Resources & Links",
@@ -56,7 +57,12 @@
     "t8_cf_firebase": {
       "label": "8. Cloudflare + Firebase",
       "sub": "Direct Links & Deploy",
-      "gold": "If your Cloudflare Worker and Firebase project share the same ID, just fill in 'Project ID' and leave 'Firebase ID' blank to open all consoles in 1 click."
+      "gold": "Save each project as a profile in the Hub above (or on General /) to switch between all your sites in 1 click."
+    },
+    "t9_appcheck": {
+      "label": "9. Firebase App Check",
+      "sub": "reCAPTCHA Enterprise",
+      "gold": "Keep Firebase App Check in monitoring mode for 24–48 hours before enabling Enforcement so legitimate traffic from your domains or localhost is never blocked."
     }
   },
   "cfbHelper": {
@@ -92,13 +98,17 @@
     "btnGeminiKeys": "Gemini API Keys"
   },
   "cfHelper": {
-    "title": "Direct Links Generator for Your Cloudflare",
-    "desc": "Enter your Cloudflare Account ID (visible in dash.cloudflare.com/YOUR_ID) and domain to open your panels directly (saved locally in your browser only).",
+    "title": "Direct Links Generator for Cloudflare Email",
+    "desc": "Synced with the General (/) Hub and Tutorial 8. Zero hardcoded IDs: stored only in your browser.",
     "idLabel": "Cloudflare Account ID",
     "idPlaceholder": "e.g. a1b2c3d4e5f60718293a4b5c6d7e8f90",
     "domLabel": "Your Domain",
     "domPlaceholder": "e.g. my-business.com",
+    "zoneLabel": "CF Zone ID (optional)",
+    "zonePlaceholder": "e.g. 8a9b0c1d... (for @contact)",
     "btnEmail": "Email Routing",
+    "btnAddRoutingEmails": "Add routing emails",
+    "btnCustomContacto": "Custom email: @contacto",
     "btnDns": "DNS Records",
     "btnWorkers": "Workers & Pages",
     "btnResend": "Resend Domains",
@@ -158,6 +168,7 @@
     },
     "suiteDesc": {
       "imgwii": "Convert JPG/PNG assets to WebP or AVIF before shipping to production.",
+      "audio": "Transcribe speech and audio files with free live dictation or Gemini AI.",
       "seo-test": "Audit title, description, SERP preview, and generate your _headers file.",
       "speed-test": "Measure FCP, LCP, CLS, and total page weight on your live site."
     }
@@ -348,10 +359,10 @@
       ]
     },
     "t8_cf_firebase": {
-      "badge": "Tutorial 8 of 8 · Unified Console",
+      "badge": "Tutorial 8 of 9 · Unified Console",
       "title": "Cloudflare + Firebase: Direct Links & Snippets",
-      "desc": "Jump in 1 click to your key Cloudflare panels (Workers, Redeploy, Web Analytics, Email Routing & R2 Tokens) and Firebase panels (Rules, Firestore & Auth).",
-      "example": "John manages 'pagewii' across Cloudflare, Firebase and App Check: he enters his IDs once above and opens Rules, Workers, R2 or reCAPTCHA in one click.",
+      "desc": "Jump in 1 click to Cloudflare (Workers, Redeploy, Email Routing, @contacto & R2), Firebase (Rules, Firestore, Auth, Domains & App Check), and APIs.",
+      "example": "John manages multiple sites: he saves each as a profile in the Hub above (synced with General /) and opens any console in 1 click.",
       "steps": [
         {
           "title": "Step 1 · Fast CLI Redeploy (Wrangler)",
@@ -368,6 +379,35 @@
           "desc": "Open 'Firebase Rules' above and protect your collections by requiring authentication:",
           "codeIndex": 2
         }
+      ]
+    },
+    "t9_appcheck": {
+      "badge": "Tutorial 9 of 9 · Security",
+      "title": "Firebase App Check + reCAPTCHA Enterprise",
+      "desc": "Protect Firestore, Auth, and Firebase APIs from bots and unauthorized scripts by allowing only your verified domains.",
+      "example": "John registers an Enterprise Site Key, adds his domain in reCAPTCHA Overview and Firebase Authentication Settings, and registers his localhost Debug Token.",
+      "steps": [
+        {
+          "title": "Step 1 · Authorize domains in reCAPTCHA Enterprise",
+          "desc": "Use 'Add Domain (Key)' in the Hub to open your key's Overview and add every host where your site runs (no https:// or trailing slash):",
+          "codeIndex": 0
+        },
+        {
+          "title": "Step 2 · Auto-initialize initAppCheck() in browser",
+          "desc": "Call initAppCheck() client-side when Firebase loads. Use ReCaptchaEnterpriseProvider with Enterprise keys (not classic v3):",
+          "codeIndex": 1
+        },
+        {
+          "title": "Step 3 · Local Debug Token & REST check",
+          "desc": "Localhost prints a debug token in DevTools Console; register it under Firebase → App Check → Apps ('Debug Tokens (Apps)' in the Hub). Then verify with:",
+          "codeIndex": 2
+        }
+      ],
+      "checklist": [
+        "Domains authorized in both Google Cloud reCAPTCHA Overview and Firebase Auth → Settings ('Update Firebase domain').",
+        "reCAPTCHA Enterprise Site Key belongs to the same Google Cloud / Firebase project.",
+        "initAppCheck() runs automatically in the browser (typeof window !== 'undefined').",
+        "Debug Token added under App Check → Apps only for localhost testing."
       ]
     }
   }

@@ -131,43 +131,7 @@ function initGeneral() {
     copyText(textArea?.value, e.currentTarget, msg.textCopied);
   });
 
-  // 2. JSON Formatter & Validator
-  const jsonArea = document.getElementById('dvGen_jsonArea');
-  const jsonBadge = document.getElementById('dvGen_jsonBadge');
-  const validateJson = () => {
-    try {
-      const parsed = JSON.parse(jsonArea?.value || '');
-      if (jsonBadge) {
-        jsonBadge.textContent = msg.jsonValid || 'VALID';
-        jsonBadge.dataset.state = 'ok';
-      }
-      return parsed;
-    } catch {
-      if (jsonBadge) {
-        jsonBadge.textContent = msg.jsonInvalid || 'INVALID';
-        jsonBadge.dataset.state = 'err';
-      }
-      return null;
-    }
-  };
-  validateJson();
-  jsonArea?.addEventListener('input', validateJson);
-
-  document.getElementById('dvGen_jsonFormat')?.addEventListener('click', () => {
-    const parsed = validateJson();
-    if (parsed !== null && jsonArea) jsonArea.value = JSON.stringify(parsed, null, 2);
-  });
-
-  document.getElementById('dvGen_jsonMinify')?.addEventListener('click', () => {
-    const parsed = validateJson();
-    if (parsed !== null && jsonArea) jsonArea.value = JSON.stringify(parsed);
-  });
-
-  document.getElementById('dvGen_copyJson')?.addEventListener('click', (e) => {
-    copyText(jsonArea?.value, e.currentTarget, msg.jsonCopied);
-  });
-
-  // 3. HTTP & SEO Status filter
+  // 2. HTTP & SEO Status filter
   const httpSearch = document.getElementById('dvGen_httpSearch');
   httpSearch?.addEventListener('input', () => {
     const q = httpSearch.value.trim().toLowerCase();

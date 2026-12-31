@@ -1,6 +1,6 @@
 {
   "pageTitle": "General · Quick Dev Tools",
-  "pageDesc": "Text & Case Studio, JSON Formatter, HTTP Status, .env Tokens, WCAG Color and CSS Breakpoints.",
+  "pageDesc": "Text & Case Studio, Direct Links Hub (Cloudflare, Firebase & App Check), HTTP Status, .env Tokens, WCAG Color and CSS Breakpoints.",
   "text": {
     "title": "Text & Case Studio",
     "sub": "Transform, clean, and prepare text or SEO slugs in one click",

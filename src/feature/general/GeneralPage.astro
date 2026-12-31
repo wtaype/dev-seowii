@@ -1,13 +1,13 @@
 ---
 // src/feature/general/GeneralPage.astro
 import './general.css';
+import LinksHub from '@componentes/LinksHub.astro';
 import { getFeatureLang, langPrincipal, type Idioma } from '@idioma';
 import {
   HTTP_STATUS,
   BREAKPOINTS_CSS,
   TOKEN_MODES,
   DEFAULT_TEXT,
-  DEFAULT_JSON,
   DEFAULT_COLOR
 } from '@semillas/general.js';
 
@@ -26,9 +26,6 @@ const i18nPayload = JSON.stringify({
   chars: t.text?.chars,
   words: t.text?.words,
   textCopied: t.text?.copied,
-  jsonValid: t.json?.valid,
-  jsonInvalid: t.json?.invalid,
-  jsonCopied: t.json?.copied,
   tokenCopied: t.tokens?.copied,
   aaOk: t.color?.ok,
   aaLow: t.color?.low,
@@ -82,37 +79,7 @@ const i18nPayload = JSON.stringify({
       </footer>
     </article>
 
-    <article class="dv-card" id="dvGen_cardJson">
-      <header class="dv-card-head">
-        <div class="dv-card-title">
-          <span class="dv-card-ico"><i class="fa-solid fa-code"></i></span>
-          <div>
-            <h2>{t.json?.title}</h2>
-            <p>{t.json?.sub}</p>
-          </div>
-        </div>
-        <span class="dv-pill-status" id="dvGen_jsonBadge" data-state="ok">{t.json?.valid}</span>
-      </header>
-
-      <textarea id="dvGen_jsonArea" class="dv-textarea" spellcheck="false">{DEFAULT_JSON}</textarea>
-
-      <footer class="dv-gen-foot">
-        <div class="dv-gen-foot-btns">
-          <button type="button" class="dv-btn" id="dvGen_jsonFormat">
-            <i class="fa-solid fa-align-left"></i>
-            <span>{t.json?.format}</span>
-          </button>
-          <button type="button" class="dv-btn" id="dvGen_jsonMinify">
-            <i class="fa-solid fa-compress"></i>
-            <span>{t.json?.minify}</span>
-          </button>
-        </div>
-        <button type="button" class="dv-btn dv-btn-primary" id="dvGen_copyJson">
-          <i class="fa-regular fa-copy"></i>
-          <span>{t.json?.copy}</span>
-        </button>
-      </footer>
-    </article>
+    <LinksHub idioma={idioma} variant="compact" showJsonShortcut={true} />
   </div>
 
   <!-- FILA INFERIOR: HTTP Status + Tokens + Color WCAG + Breakpoints -->

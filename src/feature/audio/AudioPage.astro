@@ -1,0 +1,268 @@
+---
+// src/feature/audio/AudioPage.astro
+import './audio.css';
+import { getFeatureLang, langPrincipal, type Idioma } from '@idioma';
+
+interface Props {
+  idioma?: Idioma;
+}
+
+const { idioma = langPrincipal } = Astro.props;
+const locales = import.meta.glob<Record<string, any>>('./idioma/*.json', {
+  eager: true,
+  import: 'default'
+});
+const t = getFeatureLang(locales, idioma);
+
+const geminiModes = ['exact', 'clean', 'timestamps', 'summary'] as const;
+const liveLangs = [
+  { code: 'es-PE', label: 'ES-PE' },
+  { code: 'es-ES', label: 'ES-ES' },
+  { code: 'en-US', label: 'EN-US' },
+  { code: 'pt-BR', label: 'PT-BR' }
+] as const;
+const gemLangs = [
+  { code: 'auto', label: t.gemLangAuto },
+  { code: 'es', label: 'ES' },
+  { code: 'en', label: 'EN' },
+  { code: 'pt', label: 'PT' }
+] as const;
+const speeds = [1, 1.25, 1.5, 2] as const;
+
+const i18nPayload = JSON.stringify({
+  idioma,
+  recIdle: t.recIdle,
+  recActive: t.recActive,
+  recPaused: t.recPaused,
+  recDone: t.recDone,
+  micError: t.micError,
+  liveStart: t.liveStart,
+  liveStop: t.liveStop,
+  liveListening: t.liveListening,
+  liveStopped: t.liveStopped,
+  liveUnsupported: t.liveUnsupported,
+  copiedMsg: t.copiedMsg,
+  wordsLbl: t.wordsLbl,
+  charsLbl: t.charsLbl,
+  readTimeLbl: t.readTimeLbl,
+  statusEncoding: t.statusEncoding,
+  statusUploading: t.statusUploading,
+  statusProcessing: t.statusProcessing,
+  statusTranscribing: t.statusTranscribing,
+  doneMsg: t.doneMsg,
+  doneFilesMsg: t.doneFilesMsg,
+  noAudioMsg: t.noAudioMsg,
+  noKeyMsg: t.noKeyMsg,
+  needKeyLargeMsg: t.needKeyLargeMsg,
+  tooLargeMsg: t.tooLargeMsg,
+  limitMsg: t.limitMsg
+});
+---
+
+<section class="dv-au-wrap" id="dvAudioView" data-i18n-au={i18nPayload}>
+  <article class="dv-card">
+    <header class="dv-card-head">
+      <div class="dv-card-title">
+        <span class="dv-card-ico"><i class="fa-solid fa-microphone"></i></span>
+        <div>
+          <h1 class="dv-au-title">
+            {t.titleStart} <span class="dv-au-grad">{t.titleAccent}</span>
+          </h1>
+          <p class="dv-au-sub">{t.sub}</p>
+        </div>
+      </div>
+      <span class="dv-au-badge">{t.badge}</span>
+    </header>
+  </article>
+
+  <div class="dv-au-grid">
+    {/* Columna Izquierda: Fuente (Grabar / Subir) + Motor (Web Speech / Gemini) */}
+    <article class="dv-card dv-au-card">
+      <h2 class="dv-au-h2"><i class="fa-solid fa-file-audio"></i> {t.srcTitle}</h2>
+
+      <div class="dv-au-tabs">
+        <button type="button" class="dv-btn dv-btn-sm dv-au-tab is-active" data-au-src="record">
+          <i class="fa-solid fa-microphone"></i>
+          <span>{t.tabRecord}</span>
+        </button>
+        <button type="button" class="dv-btn dv-btn-sm dv-au-tab" data-au-src="upload">
+          <i class="fa-solid fa-upload"></i>
+          <span>{t.tabUpload}</span>
+        </button>
+      </div>
+
+      {/* Fuente 1: Grabador con visualizador de onda */}
+      <div class="dv-au-recorder" id="auRecordPane">
+        <canvas id="auWaveCanvas" class="dv-au-wave" width="480" height="76" aria-hidden="true"></canvas>
+        <div class="dv-au-rec-bar">
+          <span class="dv-au-timer">
+            <span class="dv-au-dot" id="auRecDot"></span>
+            <span id="auRecTimer">00:00</span>
+          </span>
+          <div class="dv-au-row">
+            <button type="button" class="dv-btn dv-btn-sm dv-au-btn-rec" id="auRecStartBtn">
+              <i class="fa-solid fa-microphone"></i>
+              <span>{t.recStart}</span>
+            </button>
+            <button type="button" class="dv-btn dv-btn-sm" id="auRecPauseBtn" hidden>
+              <i class="fa-solid fa-pause"></i>
+              <span>{t.recPause}</span>
+            </button>
+            <button type="button" class="dv-btn dv-btn-sm" id="auRecStopBtn" hidden>
+              <i class="fa-solid fa-stop"></i>
+              <span>{t.recStop}</span>
+            </button>
+          </div>
+        </div>
+        <p class="dv-au-rec-state" id="auRecState">{t.recIdle}</p>
+      </div>
+
+      {/* Fuente 2: Drag & Drop */}
+      <div class="dv-au-drop" id="auUploadPane" hidden>
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+        <strong>{t.dropTitle}</strong>
+        <span>{t.dropSub}</span>
+        <input type="file" id="auFileInput" accept="audio/*,video/mp4,video/webm,.mp3,.wav,.m4a,.ogg,.webm,.aac,.flac" hidden />
+        <button type="button" class="dv-btn dv-btn-sm" id="auPickBtn">
+          <i class="fa-solid fa-folder-open"></i>
+          <span>{t.pickBtn}</span>
+        </button>
+      </div>
+
+      {/* Reproductor integrado con velocidad */}
+      <div class="dv-au-player-box" id="auPlayerBox" hidden>
+        <div class="dv-au-file-meta">
+          <strong id="auFileName">audio.webm</strong>
+          <span id="auFileSize">0 KB</span>
+        </div>
+        <audio id="auPlayer" class="dv-au-audio" controls preload="metadata"></audio>
+        <div class="dv-au-row">
+          <span class="dv-au-speed-lbl">{t.speedLbl}</span>
+          {speeds.map((s) => (
+            <button type="button" class={`dv-au-pill ${s === 1 ? 'is-active' : ''}`} data-au-speed={s}>
+              {s}x
+            </button>
+          ))}
+          <button type="button" class="dv-btn dv-btn-sm" id="auClearAudioBtn">
+            <i class="fa-solid fa-trash"></i>
+            <span>{t.clearBtn}</span>
+          </button>
+        </div>
+      </div>
+
+      <hr class="dv-au-sep" />
+
+      <h2 class="dv-au-h2"><i class="fa-solid fa-wand-magic-sparkles"></i> {t.engineTitle}</h2>
+      <div class="dv-au-tabs">
+        <button type="button" class="dv-btn dv-btn-sm dv-au-tab is-active" data-au-engine="gemini">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>{t.modeGemini}</span>
+        </button>
+        <button type="button" class="dv-btn dv-btn-sm dv-au-tab" data-au-engine="live">
+          <i class="fa-solid fa-bolt"></i>
+          <span>{t.modeLive}</span>
+        </button>
+      </div>
+
+      {/* Panel Motor Gemini Audio AI */}
+      <div class="dv-au-field" id="auGemPane">
+        <span>{t.gemModeLbl}</span>
+        <div class="dv-au-pills">
+          {geminiModes.map((gm) => (
+            <button type="button" class={`dv-au-pill ${gm === 'clean' ? 'is-active' : ''}`} data-au-gmode={gm}>
+              {t.geminiModes[gm]}
+            </button>
+          ))}
+        </div>
+
+        <span>{t.gemLangLbl}</span>
+        <div class="dv-au-pills">
+          {gemLangs.map((lg) => (
+            <button type="button" class={`dv-au-pill ${lg.code === 'auto' ? 'is-active' : ''}`} data-au-glang={lg.code}>
+              {lg.label}
+            </button>
+          ))}
+        </div>
+
+        <p class="dv-au-hint"><i class="fa-solid fa-key"></i> <span>{t.geminiHint}</span></p>
+        <button type="button" class="dv-btn dv-au-btn-pri" id="auRunGeminiBtn">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>{t.runBtn}</span>
+        </button>
+      </div>
+
+      {/* Panel Motor Dictado en Vivo (Web Speech API) */}
+      <div class="dv-au-field" id="auLivePane" hidden>
+        <span>{t.liveLangLbl}</span>
+        <div class="dv-au-pills">
+          {liveLangs.map((lg, i) => (
+            <button type="button" class={`dv-au-pill ${i === 0 ? 'is-active' : ''}`} data-au-llang={lg.code}>
+              {lg.label}
+            </button>
+          ))}
+        </div>
+        <p class="dv-au-hint"><i class="fa-solid fa-bolt"></i> <span>{t.liveHint}</span></p>
+        <button type="button" class="dv-btn dv-au-btn-pri" id="auLiveToggleBtn">
+          <i class="fa-solid fa-microphone"></i>
+          <span>{t.liveStart}</span>
+        </button>
+      </div>
+
+      <div class="dv-au-status" id="auStatusMsg" hidden></div>
+    </article>
+
+    {/* Columna Derecha: Resultado Editable + Timestamps Clicables + Exportación */}
+    <article class="dv-card dv-au-card">
+      <div class="dv-au-out-head">
+        <h2 class="dv-au-h2"><i class="fa-solid fa-file-lines"></i> {t.outTitle}</h2>
+        <span class="dv-pill-status" id="auStats">0 {t.charsLbl} · 0 {t.wordsLbl}</span>
+      </div>
+
+      <div class="dv-au-interim" id="auInterimBox" hidden></div>
+
+      <textarea
+        id="auOutput"
+        class="dv-textarea dv-au-output"
+        placeholder={t.outPlaceholder}
+      ></textarea>
+
+      {/* Chips clicables de marcas [mm:ss] para saltar en el reproductor */}
+      <div class="dv-au-ts-box" id="auTsBox" hidden>
+        <span class="dv-au-ts-title"><i class="fa-solid fa-clock"></i> {t.timestampsTitle}</span>
+        <div class="dv-au-pills" id="auTsList"></div>
+      </div>
+
+      <footer class="dv-au-foot">
+        <div class="dv-au-row">
+          <button type="button" class="dv-btn dv-btn-sm" id="auExpTxtBtn" title=".TXT">
+            <i class="fa-solid fa-file-lines"></i>
+            <span>{t.exportTxt}</span>
+          </button>
+          <button type="button" class="dv-btn dv-btn-sm" id="auExpMdBtn" title=".MD">
+            <i class="fa-solid fa-code"></i>
+            <span>{t.exportMd}</span>
+          </button>
+          <button type="button" class="dv-btn dv-btn-sm" id="auExpSrtBtn" title=".SRT">
+            <i class="fa-solid fa-closed-captioning"></i>
+            <span>{t.exportSrt}</span>
+          </button>
+          <button type="button" class="dv-btn dv-btn-sm" id="auOpenMdBtn">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <span>{t.openMdBtn}</span>
+          </button>
+        </div>
+
+        <div class="dv-au-row">
+          <button type="button" class="dv-btn dv-btn-sm" id="auClearTextBtn">
+            <i class="fa-solid fa-broom"></i>
+            <span>{t.clearBtn}</span>
+          </button>
+          <button type="button" class="dv-btn dv-btn-primary dv-btn-sm" id="auCopyBtn">
+            <i class="fa-regular fa-copy"></i>
+            <span>{t.copyBtn}</span>
+          </button>
+        </div>
+      </footer>
+    </article>
+  </div>
+</section>

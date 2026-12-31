@@ -10,7 +10,8 @@ export const APRENDER_SECCIONES = [
   { id: 't5_combo', icono: 'fa-solid fa-rocket' },
   { id: 't6_email_routing', icono: 'fa-solid fa-envelope-open-text' },
   { id: 't7_resend_worker', icono: 'fa-solid fa-paper-plane' },
-  { id: 't8_cf_firebase', icono: 'fa-solid fa-diagram-project' }
+  { id: 't8_cf_firebase', icono: 'fa-solid fa-diagram-project' },
+  { id: 't9_appcheck', icono: 'fa-solid fa-shield-halved' }
 ];
 
 export const RECURSOS_LINKS = {
@@ -118,6 +119,7 @@ export const RECURSOS_LINKS = {
   ],
   suiteInterna: [
     { id: 'imgwii', icono: 'fa-solid fa-images', href: '/imgwii' },
+    { id: 'audio', icono: 'fa-solid fa-microphone', href: '/audio' },
     { id: 'seo-test', icono: 'fa-solid fa-magnifying-glass-chart', href: '/seo-test' },
     { id: 'speed-test', icono: 'fa-solid fa-bolt', href: '/speed-test' }
   ]
@@ -165,5 +167,10 @@ export const SNIPPETS_TUTORIALES = {
     'pnpm build && npx wrangler deploy\n# Si solo quieres subir assets estáticos sin worker:\nnpx wrangler pages deploy dist --project-name=mi-proyecto',
     '<!-- Pega antes de </body> en tu Layout principal -->\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "TU_BEACON_TOKEN"}\'></script>',
     'rules_version = "2";\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /{document=**} {\n      allow read, write: if request.auth != null;\n    }\n  }\n}'
+  ],
+  t9_appcheck: [
+    '# Dominios recomendados en reCAPTCHA Enterprise -> Overview -> Domains\nlocalhost\n127.0.0.1\ntu-proyecto.web.app\ntu-proyecto.firebaseapp.com\ntu-worker.tu-cuenta.workers.dev\ntu-dominio.com',
+    '// src/core/servicios/firebase.js\nimport { initializeApp } from "firebase/app";\nimport { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";\n\nexport const app = initializeApp({\n  apiKey: import.meta.env.PUBLIC_FIREBASE_API_KEY,\n  projectId: import.meta.env.PUBLIC_FIREBASE_PROJECT_ID\n});\n\nexport let appCheck = null;\nexport function initAppCheck() {\n  if (appCheck || typeof window === "undefined") return appCheck;\n  const siteKey = import.meta.env.PUBLIC_RECAPTCHA_WEB;\n  if (!siteKey) return null;\n  if (["localhost", "127.0.0.1"].includes(location.hostname)) {\n    self.FIREBASE_APPCHECK_DEBUG_TOKEN = import.meta.env.PUBLIC_APPCHECK_DEBUG_TOKEN || true;\n  }\n  appCheck = initializeAppCheck(app, {\n    provider: new ReCaptchaEnterpriseProvider(siteKey),\n    isTokenAutoRefreshEnabled: true\n  });\n  return appCheck;\n}\nif (typeof window !== "undefined") initAppCheck();',
+    '# 1) En .env (nunca subas .env a Git)\nPUBLIC_RECAPTCHA_WEB=TU_SITE_KEY_ENTERPRISE\nPUBLIC_APPCHECK_DEBUG_TOKEN=\n\n# 2) Prueba rápida REST (si Firestore Enforcement está activo debe devolver 403)\nhttps://firestore.googleapis.com/v1/projects/TU_PROYECTO/databases/(default)/documents/coleccion?key=TU_API_KEY&pageSize=1'
   ]
 };
